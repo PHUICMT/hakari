@@ -146,6 +146,40 @@
     <SolidColorBrush x:Key="HakariPressedBrush" Color="{ThemeResource HakariPressedColor}" />
 
     <FontFamily x:Key="HakariBrandFont">Yu Mincho, MS Mincho, Segoe UI</FontFamily>
+
+    <!-- The app mark: a gauge on the brand indigo, drawn on a 64-unit grid (as assets/Hakari.ico) -->
+    <Style x:Key="HakariMark" TargetType="ContentControl">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Viewbox>
+                        <Canvas Width="64" Height="64">
+                            <Rectangle Width="64" Height="64" RadiusX="14" RadiusY="14"
+                                Fill="#2F4C8C" />
+                            <Path Data="M17.4,46.6 A21,21 0 1 1 46.6,46.6" Stroke="#47FFFFFF"
+                                StrokeThickness="7" StrokeStartLineCap="Round"
+                                StrokeEndLineCap="Round" />
+                            <Path Data="M17.4,46.6 A21,21 0 0 1 32,11" Stroke="#B9C8EA"
+                                StrokeThickness="7" StrokeStartLineCap="Round"
+                                StrokeEndLineCap="Round" />
+                            <Path Data="M32,11 A21,21 0 0 1 49.5,20.4" Stroke="White"
+                                StrokeThickness="7" StrokeStartLineCap="Round"
+                                StrokeEndLineCap="Round" />
+                            <Path Data="M32,34 L45,23" Stroke="White" StrokeThickness="4"
+                                StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            <Ellipse Canvas.Left="27" Canvas.Top="29" Width="10" Height="10"
+                                Fill="White" />
+                            <Rectangle Canvas.Left="22" Canvas.Top="47" Width="20" Height="5"
+                                RadiusX="2.5" RadiusY="2.5" Fill="White" />
+                        </Canvas>
+                    </Viewbox>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <CornerRadius x:Key="HakariControlRadius">4</CornerRadius>
     <CornerRadius x:Key="HakariOverlayRadius">8</CornerRadius>
 

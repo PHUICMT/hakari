@@ -22,17 +22,22 @@
 
         <StackPanel x:Name="Body" Padding="16" Spacing="16">
             <!-- Header -->
-            <Grid ColumnSpacing="8">
+            <Grid ColumnSpacing="10">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="秤" FontFamily="{StaticResource HakariBrandFont}" FontSize="20"
-                    FontWeight="Bold" Foreground="{ThemeResource HakariAccentBrush}"
+                <ContentControl Style="{StaticResource HakariMark}" Width="30" Height="30"
                     VerticalAlignment="Center" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock Text="Hakari" FontWeight="SemiBold" Foreground="{ThemeResource HakariInkBrush}" />
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="Hakari" FontWeight="SemiBold"
+                            Foreground="{ThemeResource HakariInkBrush}" />
+                        <TextBlock Text="秤" FontFamily="{StaticResource HakariBrandFont}"
+                            Foreground="{ThemeResource HakariInkMutedBrush}"
+                            VerticalAlignment="Center" />
+                    </StackPanel>
                     <TextBlock x:Name="AccountText" Style="{StaticResource HakariCaptionText}" />
                 </StackPanel>
                 <TextBlock x:Name="UpdatedText" Grid.Column="2" Style="{StaticResource HakariCaptionText}"

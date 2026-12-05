@@ -4,12 +4,11 @@ using Hakari.Taskbar.Rendering;
 
 namespace Hakari.Taskbar.Tray;
 
-/// <summary>The app mark for the notification area: a balance scale on the brand indigo.</summary>
+/// <summary>The app mark for the notification area: a gauge on the brand indigo.</summary>
 internal static class TrayIconArtwork
 {
     private const int Size = 32;
     private const float CornerRadius = 7f;
-    private const float StrokeWidth = 2.4f;
     private static readonly Color Background = ColorTranslator.FromHtml("#2f4c8c");
     private static readonly Color Glyph = Color.White;
 
@@ -132,7 +131,7 @@ internal static class TrayIconArtwork
         {
             graphics.SmoothingMode = SmoothingMode.AntiAlias;
             DrawBackground(graphics);
-            DrawScale(graphics);
+            DrawGauge(graphics);
         }
 
         return bitmap.GetHicon();
@@ -152,23 +151,65 @@ internal static class TrayIconArtwork
         graphics.FillPath(brush, path);
     }
 
-    /// <summary>Post, base, beam, and two pans, scaled to the 32 px grid.</summary>
-    private static void DrawScale(Graphics graphics)
+    private const float MarkGrid = 64f;
+    private const float DialLeft = 11f;
+    private const float DialDiameter = 42f;
+    private const float DialStroke = 7f;
+    private const float DialStartAngle = 135f;
+    private const float DialSweep = 270f;
+    private const float UsedSweep = 135f;
+    private const float RecentStartAngle = 270f;
+    private const float RecentSweep = 56.5f;
+    private const float NeedleStroke = 4f;
+    private const float HubRadius = 5f;
+    private static readonly PointF NeedleFrom = new(32f, 34f);
+    private static readonly PointF NeedleTo = new(45f, 23f);
+    private static readonly RectangleF BaseBar = new(22f, 47f, 20f, 5f);
+    private static readonly Color DialTrack = Color.FromArgb(71, Color.White);
+    private static readonly Color DialUsed = ColorTranslator.FromHtml("#b9c8ea");
+
+    /// <summary>A gauge: dial, filled part, needle, hub and base, on a 64-unit grid.</summary>
+    private static void DrawGauge(Graphics graphics)
     {
-        using var pen = new Pen(Glyph, StrokeWidth)
+        var state = graphics.Save();
+        graphics.ScaleTransform(Size / MarkGrid, Size / MarkGrid);
+        var dial = new RectangleF(DialLeft, DialLeft, DialDiameter, DialDiameter);
+        DrawDialArc(graphics, DialTrack, dial, DialStartAngle, DialSweep);
+        DrawDialArc(graphics, DialUsed, dial, DialStartAngle, UsedSweep);
+        DrawDialArc(graphics, Glyph, dial, RecentStartAngle, RecentSweep);
+        using (var needle = RoundPen(Glyph, NeedleStroke))
         {
-            StartCap = LineCap.Round,
-            EndCap = LineCap.Round,
-            LineJoin = LineJoin.Round,
-        };
-        graphics.DrawLine(pen, 16, 7, 16, 25);
-        graphics.DrawLine(pen, 11, 25, 21, 25);
-        graphics.DrawLine(pen, 7, 10, 25, 10);
-        graphics.DrawLine(pen, 9, 10, 6, 17);
-        graphics.DrawLine(pen, 9, 10, 12, 17);
-        graphics.DrawArc(pen, 5, 13, 8, 7, 0, 180);
-        graphics.DrawLine(pen, 23, 10, 20, 17);
-        graphics.DrawLine(pen, 23, 10, 26, 17);
-        graphics.DrawArc(pen, 19, 13, 8, 7, 0, 180);
+            graphics.DrawLine(needle, NeedleFrom, NeedleTo);
+        }
+
+        using var brush = new SolidBrush(Glyph);
+        graphics.FillEllipse(
+            brush,
+            NeedleFrom.X - HubRadius,
+            NeedleFrom.Y - HubRadius,
+            HubRadius * 2,
+            HubRadius * 2);
+        using var bar = new GraphicsPath();
+        var barDiameter = BaseBar.Height;
+        bar.AddArc(BaseBar.Left, BaseBar.Top, barDiameter, barDiameter, 90, 180);
+        var barRight = BaseBar.Right - barDiameter;
+        bar.AddArc(barRight, BaseBar.Top, barDiameter, barDiameter, 270, 180);
+        bar.CloseFigure();
+        graphics.FillPath(brush, bar);
+        graphics.Restore(state);
     }
+
+    private static void DrawDialArc(
+        Graphics graphics, Color color, RectangleF dial, float start, float sweep)
+    {
+        using var pen = RoundPen(color, DialStroke);
+        graphics.DrawArc(pen, dial, start, sweep);
+    }
+
+    private static Pen RoundPen(Color color, float width) => new(color, width)
+    {
+        StartCap = LineCap.Round,
+        EndCap = LineCap.Round,
+        LineJoin = LineJoin.Round,
+    };
 }

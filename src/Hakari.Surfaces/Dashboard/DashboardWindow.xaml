@@ -21,11 +21,15 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="秤" FontFamily="{StaticResource HakariBrandFont}" FontSize="18"
-                FontWeight="Bold" Foreground="{ThemeResource HakariAccentBrush}"
+            <ContentControl Style="{StaticResource HakariMark}" Width="20" Height="20"
                 VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Text="Hakari" FontSize="12.5"
-                Foreground="{ThemeResource HakariInkMutedBrush}" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6"
+                VerticalAlignment="Center">
+                <TextBlock Text="Hakari" FontSize="12.5" FontWeight="SemiBold"
+                    Foreground="{ThemeResource HakariInkBrush}" />
+                <TextBlock Text="秤" FontFamily="{StaticResource HakariBrandFont}" FontSize="12"
+                    Foreground="{ThemeResource HakariInkMutedBrush}" VerticalAlignment="Center" />
+            </StackPanel>
         </Grid>
 
         <!-- Navigation: the pages, with Settings set apart at the bottom of the list -->
