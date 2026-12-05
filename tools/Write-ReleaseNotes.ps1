@@ -24,7 +24,9 @@ $sections = [ordered]@{ feat = "New"; fix = "Fixed"; perf = "Faster" }
 $markdown = New-Object System.Collections.Generic.List[string]
 $plain = New-Object System.Collections.Generic.List[string]
 foreach ($type in $sections.Keys) {
+    # The website (scope "site") ships on its own, so its commits are not app changes.
     $lines = @($subjects | Where-Object { $_ -match "^$type(\([^)]*\))?!?: " } |
+        Where-Object { $_ -notmatch "^$type\(site\)" } |
         ForEach-Object { $_ -replace "^$type(\([^)]*\))?!?: ", "" } |
         ForEach-Object { $_.Substring(0, 1).ToUpper() + $_.Substring(1) })
     if ($lines.Count -eq 0) { continue }
