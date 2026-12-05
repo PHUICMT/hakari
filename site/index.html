@@ -329,8 +329,18 @@
       <button type="button" class="sound" data-sound="doorbell"><span class="s-notes" aria-hidden="true"></span><b>Doorbell</b><small lang="th">กริ่งประตู</small></button>
       <button type="button" class="sound" data-sound="knock"><span class="s-notes" aria-hidden="true"></span><b>Knock</b><small lang="th">เคาะ</small></button>
     </div>
-    <div class="volume reveal">
-      <label for="volume"><span lang="en">Volume</span><span lang="th">ระดับเสียง</span></label>
+    <div class="volume reveal" data-level="2">
+      <button type="button" class="vol-mute" data-volume-mute aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+          <path class="w w1" d="M15 9.8a3 3 0 0 1 0 4.4"/>
+          <path class="w w2" d="M17.4 7.6a6.2 6.2 0 0 1 0 8.8"/>
+          <path class="w w3" d="M19.8 5.4a9.4 9.4 0 0 1 0 13.2"/>
+          <path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/>
+        </svg>
+        <span class="sr-only"><span lang="en">Mute</span><span lang="th">ปิดเสียง</span></span>
+      </button>
+      <label class="sr-only" for="volume"><span lang="en">Volume</span><span lang="th">ระดับเสียง</span></label>
       <input id="volume" type="range" min="0" max="100" value="60" data-volume>
       <output for="volume" data-volume-out>60</output>
     </div>

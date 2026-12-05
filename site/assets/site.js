@@ -325,7 +325,30 @@
       })
     })
 
-    volumeInput.addEventListener('input', function () { volumeOut.textContent = volumeInput.value })
+    // Volume: the fill, the speaker's waves and the number follow the slider; the speaker
+    // button mutes and brings back the last level; letting go plays a short sample.
+    var volumeBox = volumeInput.closest('.volume')
+    var muteButton = document.querySelector('[data-volume-mute]')
+    var lastAudible = Number(volumeInput.value)
+    function showVolume() {
+      var value = Number(volumeInput.value)
+      volumeInput.style.setProperty('--v', value + '%')
+      volumeOut.textContent = String(value)
+      volumeBox.setAttribute('data-level', value === 0 ? '0' : value < 34 ? '1' : value < 67 ? '2' : '3')
+      muteButton.setAttribute('aria-pressed', String(value === 0))
+    }
+    function sample() { if (Number(volumeInput.value) > 0) sounds.play('ping', Number(volumeInput.value)) }
+    volumeInput.addEventListener('input', function () {
+      if (Number(volumeInput.value) > 0) lastAudible = Number(volumeInput.value)
+      showVolume()
+    })
+    volumeInput.addEventListener('change', sample)
+    muteButton.addEventListener('click', function () {
+      volumeInput.value = Number(volumeInput.value) === 0 ? String(lastAudible || 60) : '0'
+      showVolume()
+      sample()
+    })
+    showVolume()
     if (!sounds.supported()) document.querySelector('[data-audio-note]').hidden = false
   }
 
