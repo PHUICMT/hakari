@@ -96,7 +96,6 @@ jobs:
           files: |
             release/*.zip
             release/*.zip.sha256
-          prerelease: ${{ startsWith(needs.build.outputs.version, '0.') }}
           draft: false
 
   winget:
