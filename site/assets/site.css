@@ -521,7 +521,8 @@ code { font-family: var(--font-mono); font-size: .9em; }
 .shot summary::-webkit-details-marker { display: none; }
 .shot summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 6px 0 0 10px; transition: transform var(--duration-normal) var(--ease-standard); }
 .shot[open] summary::after { transform: rotate(225deg); margin-top: 10px; }
-.shot img { width: 100%; height: auto; margin-top: var(--space-3); border-radius: 10px; border: 1px solid var(--line); animation: fade-rise var(--duration-slow) var(--ease-decelerate); }
+.shot.is-closing summary::after { transform: rotate(45deg); margin-top: 6px; }
+.shot img { width: 100%; height: auto; margin-top: var(--space-3); border-radius: 10px; border: 1px solid var(--line); }
 
 /* Terminal mock */
 .term-stage { margin: 0; display: grid; gap: var(--space-3); justify-items: end; }
@@ -628,6 +629,7 @@ code { font-family: var(--font-mono); font-size: .9em; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--ink-faint); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--duration-normal) var(--ease-standard); }
 .faq details[open] summary::after { transform: rotate(225deg); }
+.faq details.is-closing summary::after { transform: rotate(45deg); }
 .faq-body { padding: 0 18px 16px; }
 .faq details[open] .faq-body { animation: fade-rise var(--duration-slow) var(--ease-decelerate); }
 .faq-body p { font-size: 15px; }

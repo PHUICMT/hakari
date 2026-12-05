@@ -346,7 +346,7 @@
         ? navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text) })
         : fallbackCopy(text)
       attempt.then(showDone, function () {
-        status.textContent = lang() === 'th' ? 'คัดลอกไม่ได้ ลองเลือกข้อความแล้วคัดลอกเอง' : 'Could not copy. Select the text and copy it instead.'
+        status.textContent = lang() === 'th' ? 'คัดลอกไม่ได้ ให้เลือกคำสั่งแล้วคัดลอกเอง' : 'Could not copy. Select the command and copy it manually.'
       })
     })
   }
