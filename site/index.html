@@ -191,27 +191,41 @@
 
     <figure class="dash reveal" data-dash>
       <p class="sr-only">
-        <span lang="en">Example dashboard with made-up numbers: cost over 30 days $2,333.92, cache hit rate 98%, a bar chart of daily cost for the last 30 days, the top models by cost, and the top projects by cost.</span>
-        <span lang="th">ตัวอย่าง<span class="nw">แดชบอร์ด</span> ตัวเลขสมมติ: ค่าใช้จ่าย 30 วัน $2,333.92 อัตราใช้แคชซ้ำ 98% กราฟแท่งค่าใช้จ่ายรายวัน 30 วันล่าสุด โมเดลที่ใช้เงินมากสุด และ<span class="nw">โปรเจกต์</span>ที่ใช้เงินมากสุด</span>
+        <span lang="en">Example dashboard with made-up numbers: cost over 30 days $2,333.92, 28,905 responses, cache hit rate 98%, 7.2M output tokens, where the money goes, a bar chart of daily cost for the last 30 days, and cost by model.</span>
+        <span lang="th">ตัวอย่าง<span class="nw">แดชบอร์ด</span> ตัวเลขสมมติ: ค่าใช้จ่าย 30 วัน $2,333.92 คำตอบ 28,905 ครั้ง ใช้แคชซ้ำ 98% โทเคน output 7.2M เงินไปไหน กราฟแท่งค่าใช้จ่ายรายวัน 30 วันล่าสุด และค่าใช้จ่ายตามโมเดล</span>
       </p>
       <div class="win" aria-hidden="true">
-        <div class="win-bar"><img src="/favicon.svg" alt="" width="16" height="16"> Hakari<span class="win-dots"><i></i><i></i><i></i></span></div>
+        <div class="win-bar"><img src="/favicon.svg" alt="" width="16" height="16"><b>Hakari</b><span class="win-kanji">秤</span><span class="win-dots"><i></i><i></i><i></i></span></div>
         <div class="win-body">
           <nav class="win-nav">
-            <span class="on"><span lang="en">Overview</span><span lang="th">ภาพรวม</span></span>
-            <span><span lang="en">Sessions</span><span lang="th">Session</span></span>
-            <span><span lang="en">Projects</span><span lang="th"><span class="nw">โปรเจกต์</span></span></span>
-            <span><span lang="en">Branches</span><span lang="th">Branch</span></span>
-            <span><span lang="en">Charts</span><span lang="th">กราฟ</span></span>
-            <span><span lang="en">Plan value</span><span lang="th">ความคุ้มของ<span class="nw">แพ็กเกจ</span></span></span>
+            <span class="win-menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></span>
+            <span class="on"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6.5h-3.5V10H6v3.5H2.5Z"/></svg><span lang="en">Overview</span><span lang="th">ภาพรวม</span></span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.8" cy="4" r="0.9" class="f"/><circle cx="2.8" cy="8" r="0.9" class="f"/><circle cx="2.8" cy="12" r="0.9" class="f"/></svg><span lang="en">Sessions</span><span lang="th">Session</span></span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 4a1 1 0 0 1 1-1h3.4l1.5 1.6h5.5a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1Z"/></svg><span lang="en">Projects</span><span lang="th"><span class="nw">โปรเจกต์</span></span></span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 5.1v5.8M11.5 7.1c0 3-7 2-7 3.8"/><circle cx="4.5" cy="3.5" r="1.6"/><circle cx="4.5" cy="12.5" r="1.6"/><circle cx="11.5" cy="5.5" r="1.6"/></svg><span lang="en">Branches</span><span lang="th">Branch</span></span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.3 6v3.2a1 1 0 0 0 1 1h3.9"/><rect x="1.8" y="2" width="5" height="4" rx="1"/><rect x="9.2" y="10" width="5" height="4" rx="1"/></svg><span lang="en">Workflows</span><span lang="th"><span class="nw">เวิร์กโฟลว์</span></span></span>
+            <hr>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 13.8a5.2 5.2 0 0 1 10.4 0"/><circle cx="8" cy="5.5" r="2.7"/></svg><span lang="en">Accounts &amp; sources</span><span lang="th">บัญชีและแหล่งข้อมูล</span></span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V8M8 11V4M11.5 11V6.5"/></svg><span lang="en">Charts</span><span lang="th">กราฟ</span></span>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 5.8C9.6 5.2 8.9 5 8 5c-1.2 0-2 .6-2 1.5 0 2 4 1 4 3 0 .9-.8 1.5-2 1.5-.9 0-1.7-.3-2.1-.9M8 3.8V5M8 11v1.2"/><circle cx="8" cy="8" r="6"/></svg><span lang="en">Plan value</span><span lang="th">ความคุ้มของแผน</span></span>
+            <hr>
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/><circle cx="8" cy="8" r="2.3"/></svg><span lang="en">Settings</span><span lang="th">ตั้งค่า</span></span>
           </nav>
           <div class="win-main">
+            <div class="win-head">
+              <b class="win-title"><span lang="en">Overview</span><span lang="th">ภาพรวม</span></b>
+              <span class="seg"><span><span lang="en">Today</span><span lang="th">วันนี้</span></span><span><span lang="en">7 days</span><span lang="th">7 วัน</span></span><span class="on"><span lang="en">30 days</span><span lang="th">30 วัน</span></span><span><span lang="en">All time</span><span lang="th">ทั้งหมด</span></span></span>
+            </div>
             <div class="stats">
-              <div class="stat"><small><span lang="en">Cost · 30 days</span><span lang="th">ค่าใช้จ่าย · 30 วัน</span></small><b>$2,333.92</b></div>
-              <div class="stat"><small><span lang="en">Cache hit rate</span><span lang="th">ใช้แคชซ้ำ</span></small><b>98%</b></div>
-              <div class="stat stat-wide"><small><span lang="en">Where the money goes</span><span lang="th">เงินไปไหน</span></small>
-                <div class="stack"><i style="--w:41;--c:var(--chart-1)"></i><i style="--w:27;--c:var(--chart-2)"></i><i style="--w:22;--c:var(--chart-3)"></i><i style="--w:9;--c:var(--chart-4)"></i><i style="--w:1;--c:var(--chart-5)"></i></div>
-              </div>
+              <div class="stat"><small><span lang="en">Cost · 30 days</span><span lang="th">ค่าใช้จ่าย · 30 วัน</span></small><b>$2,333.92</b><small><em class="up">▲ 12%</em> <span lang="en">vs previous 30 days</span><span lang="th">เทียบ 30 วันก่อน</span></small></div>
+              <div class="stat"><small><span lang="en">Responses</span><span lang="th">คำตอบ</span></small><b>28,905</b><small><span lang="en">1,314 per day</span><span lang="th">วันละ 1,314</span></small></div>
+              <div class="stat"><small><span lang="en">Cache hit rate</span><span lang="th">ใช้แคชซ้ำ</span></small><b>98%</b><small><span lang="en">saved $1,284</span><span lang="th">ประหยัด $1,284</span></small></div>
+              <div class="stat"><small><span lang="en">Output tokens</span><span lang="th">โทเคน output</span></small><b>7.2M</b><small><span lang="en">Thinking 41% of output</span><span lang="th">คิด 41% ของ output</span></small></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><b><span lang="en">Where the money goes</span><span lang="th">เงินไปไหน</span></b><small><span lang="en">30 days · all accounts</span><span lang="th">30 วัน · ทุกบัญชี</span></small></div>
+              <div class="stack"><i style="--w:41;--c:var(--chart-1)"></i><i style="--w:27;--c:var(--chart-2)"></i><i style="--w:22;--c:var(--chart-3)"></i><i style="--w:9;--c:var(--chart-4)"></i><i style="--w:1;--c:var(--chart-5)"></i></div>
+              <div class="legend"><span><i style="--c:var(--chart-1)"></i><span lang="en">Cache read</span><span lang="th">อ่านแคช</span> $957 · 41%</span><span><i style="--c:var(--chart-2)"></i><span lang="en">Cache write 1h</span><span lang="th">เขียนแคช 1 ชม.</span> $630 · 27%</span><span><i style="--c:var(--chart-3)"></i><span lang="en">Output</span><span lang="th">Output</span> $513 · 22%</span><span><i style="--c:var(--chart-4)"></i><span lang="en">Cache write 5m</span><span lang="th">เขียนแคช 5 นาที</span> $210 · 9%</span><span><i style="--c:var(--chart-5)"></i><span lang="en">Input</span><span lang="th">Input</span> $24 · 1%</span></div>
             </div>
             <div class="panels">
               <div class="panel panel-chart">
@@ -219,17 +233,13 @@
                 <div class="chart" data-chart></div>
               </div>
               <div class="panel">
-                <div class="panel-head"><b><span lang="en">By model</span><span lang="th">ตามโมเดล</span></b></div>
+                <div class="panel-head"><b><span lang="en">By model</span><span lang="th">ตามโมเดล</span></b><small><span lang="en">Cost · share</span><span lang="th">ค่าใช้จ่าย · สัดส่วน</span></small></div>
                 <ul class="rank">
-                  <li><code>opus-5-5</code><i style="--v:1"></i><span>$1,962</span></li>
-                  <li><code>opus-5</code><i style="--v:.15"></i><span>$301</span></li>
-                  <li><code>sonnet-5-5</code><i style="--v:.04"></i><span>$64</span></li>
-                </ul>
-                <div class="panel-head"><b><span lang="en">By project</span><span lang="th">ตาม<span class="nw">โปรเจกต์</span></span></b></div>
-                <ul class="rank">
-                  <li><code>shop-api</code><i style="--v:1"></i><span>$1,140</span></li>
-                  <li><code>web-app</code><i style="--v:.62"></i><span>$706</span></li>
-                  <li><code>docs</code><i style="--v:.12"></i><span>$138</span></li>
+                  <li class="rank-head"><span><span lang="en">Model</span><span lang="th">โมเดล</span></span><span class="num"><span lang="en">Responses</span><span lang="th">คำตอบ</span></span><span></span><span class="num"><span lang="en">Cost</span><span lang="th">ค่าใช้จ่าย</span></span></li>
+                  <li><code>opus-5-5</code><span class="num">24,120</span><i style="--v:1"></i><span class="num">$1,962.40</span></li>
+                  <li><code>opus-5</code><span class="num">1,810</span><i style="--v:0.15"></i><span class="num">$301.25</span></li>
+                  <li><code>sonnet-5-5</code><span class="num">2,240</span><i style="--v:0.035"></i><span class="num">$64.10</span></li>
+                  <li><code>haiku-4-5</code><span class="num">640</span><i style="--v:0.02"></i><span class="num">$3.12</span></li>
                 </ul>
               </div>
             </div>
@@ -244,7 +254,7 @@
       <li><span lang="en">Sessions</span><span lang="th">Session</span></li>
       <li><span lang="en">Git branches</span><span lang="th">Branch ของ Git</span></li>
       <li><span lang="en">Heat map by hour</span><span lang="th">Heat map รายชั่วโมง</span></li>
-      <li><span lang="en">Plan value</span><span lang="th">ความคุ้มของ<span class="nw">แพ็กเกจ</span></span></li>
+      <li><span lang="en">Plan value</span><span lang="th">ความคุ้มของแผน</span></li>
       <li><span lang="en">CSV export</span><span lang="th">ส่งออก CSV</span></li>
     </ul>
 
@@ -372,7 +382,7 @@
       <article class="card reveal">
         <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         <h3><span lang="en">Dashboard pages</span><span lang="th">หน้า<span class="nw">แดชบอร์ด</span></span></h3>
-        <p><span lang="en">Models, projects, sessions, branches, a heat map, plan value, and a CSV export of whatever the filter shows.</span><span lang="th">โมเดล <span class="nw">โปรเจกต์</span> session branch heat map ความคุ้มของ<span class="nw">แพ็กเกจ</span> และส่งออก CSV ตามที่กรองไว้</span></p>
+        <p><span lang="en">Models, projects, sessions, branches, a heat map, plan value, and a CSV export of whatever the filter shows.</span><span lang="th">โมเดล <span class="nw">โปรเจกต์</span> session branch heat map ความคุ้มของแผน และส่งออก CSV ตามที่กรองไว้</span></p>
       </article>
       <article class="card reveal">
         <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9M7.5 3v2M5 5c0 4 3 7 6 8M10 5c0 4-3 8-6 9M13 21l4-10 4 10M14.5 17.5h5"/></svg>
@@ -459,7 +469,7 @@
       <details class="reveal">
         <summary><span lang="en">Is the cost what I pay?</span><span lang="th">ยอดเงินคือที่จ่ายจริงไหม</span></summary>
         <div class="faq-body">
-          <p><span lang="en">No. It is what the same tokens would cost at API prices. On a subscription you pay the plan's price; the Plan value page compares the two.</span><span lang="th">ไม่ใช่ เป็นราคาที่ token เท่านี้จะเสียถ้าจ่ายตามราคา API ถ้าใช้แบบสมัครสมาชิก คุณจ่ายตามราคา<span class="nw">แพ็กเกจ</span> หน้าความคุ้มของ<span class="nw">แพ็กเกจ</span>จะเทียบสองตัวเลขนี้ให้ดู</span></p>
+          <p><span lang="en">No. It is what the same tokens would cost at API prices. On a subscription you pay the plan's price; the Plan value page compares the two.</span><span lang="th">ไม่ใช่ เป็นราคาที่ token เท่านี้จะเสียถ้าจ่ายตามราคา API ถ้าใช้แบบสมัครสมาชิก คุณจ่ายตามราคา<span class="nw">แพ็กเกจ</span> หน้าความคุ้มของแผนจะเทียบสองตัวเลขนี้ให้ดู</span></p>
         </div>
       </details>
       <details class="reveal">
