@@ -2,6 +2,8 @@
 
 A lightweight Windows taskbar meter and dashboard for **Claude Code** usage. It combines every place you use Claude Code on your PC (Windows, WSL distributions, extra config folders) and every account into one real total.
 
+**Website:** [hakari.phu-space.com](https://hakari.phu-space.com)
+
 <a href="https://apps.microsoft.com/detail/9NFVF39T2447?mode=direct">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg">

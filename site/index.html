@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakari: Claude Code usage on the Windows taskbar</title>
+<meta name="title-en" content="Hakari: Claude Code usage on the Windows taskbar">
+<meta name="title-th" content="Hakari: ดูการใช้ Claude Code บนทาสก์บาร์ Windows">
+<meta name="description" content="Hakari is a free, open-source Windows taskbar meter and dashboard for Claude Code usage: cost, usage limits, reset times and alerts, all read locally.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f3f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1116" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Hakari - Usage Meter">
+<meta property="og:description" content="Claude Code usage, right next to your clock. Free and open source for Windows.">
+<meta property="og:url" content="https://hakari.phu-space.com/">
+<link rel="canonical" href="https://hakari.phu-space.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/lang.js"></script>
+<script src="/assets/sounds.js" defer></script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปที่เนื้อหา</span></a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#top" aria-label="Hakari">
+      <img src="/favicon.svg" alt="" width="28" height="28">
+      <span class="brand-name">Hakari</span>
+      <span class="brand-kanji" aria-hidden="true">秤</span>
+    </a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#features"><span lang="en">Features</span><span lang="th">ฟีเจอร์</span></a>
+      <a href="#privacy"><span lang="en">Privacy</span><span lang="th">ความเป็นส่วนตัว</span></a>
+      <a href="#install"><span lang="en">Install</span><span lang="th">ติดตั้ง</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / ภาษา">
+      <button type="button" data-set-lang="th" aria-pressed="false">TH</button>
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero -->
+<section class="hero" id="top">
+  <div class="wrap hero-copy">
+    <p class="eyebrow reveal"><span lang="en">Hakari 秤 means "scale" in Japanese</span><span lang="th">Hakari (秤) ภาษาญี่ปุ่นแปลว่า "ตาชั่ง"</span></p>
+    <h1 class="reveal">
+      <span lang="en">Claude Code usage, right next to your clock</span>
+      <span lang="th">ดูการใช้ Claude Code ได้ข้างนาฬิกา</span>
+    </h1>
+    <p class="lede reveal">
+      <span lang="en">Hakari is a small meter on the Windows taskbar. It shows what today's usage would cost, how full your limits are and when they reset. Free and open source.</span>
+      <span lang="th">Hakari เป็น<span class="nw">มิเตอร์</span>เล็ก ๆ บน<span class="nw">ทาสก์บาร์</span> Windows บอกว่าวันนี้ใช้ไปคิดเป็นเงินเท่าไร ลิมิตเต็มไปแค่ไหน และจะรีเซ็ตตอนไหน ฟรีและเปิดซอร์ส</span>
+    </p>
+    <div class="cta reveal">
+      <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NFVF39T2447">
+        <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6.5v6.5H1zM8.5 1H15v6.5H8.5zM1 8.5h6.5V15H1zM8.5 8.5H15V15H8.5z"/></svg>
+        <span lang="en">Get it from Microsoft Store</span><span lang="th">ติดตั้งจาก Microsoft Store</span>
+      </a>
+      <a class="btn" href="#install"><span lang="en">winget or zip</span><span lang="th">winget หรือ zip</span></a>
+      <a class="btn btn-quiet" href="https://github.com/PHUICMT/hakari">
+        <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2"/></svg>
+        <span lang="en">Source on GitHub</span><span lang="th">ซอร์สบน GitHub</span>
+      </a>
+    </div>
+    <p class="fine reveal"><span lang="en">Windows 10 (2004) or later · x64 and Arm64 · MIT licence</span><span lang="th">Windows 10 (2004) ขึ้นไป · x64 และ Arm64 · สัญญาอนุญาต MIT</span></p>
+  </div>
+
+  <div class="wrap">
+    <figure class="desk reveal" data-hero>
+      <p class="sr-only">
+        <span lang="en">Animated example of the Windows taskbar with Hakari beside the tray. A ring shows how full the 5-hour limit is, the text shows today's cost and the time left until the limit resets, and the meter takes turns between two accounts, Home and Work, every few seconds.</span>
+        <span lang="th">ตัวอย่างภาพเคลื่อนไหวของ<span class="nw">ทาสก์บาร์</span> Windows ที่มี Hakari อยู่ข้างถาดไอคอน วงแหวนบอกว่าลิมิต 5 ชั่วโมงเต็มไปแค่ไหน ข้อความบอกค่าใช้จ่ายวันนี้และเวลาที่เหลือก่อนลิมิตรีเซ็ต แล้วสลับไปมาระหว่างสองบัญชี Home กับ Work ทุกไม่กี่วินาที</span>
+      </p>
+      <div class="desk-screen" aria-hidden="true">
+        <div class="desk-glow"></div>
+        <div class="taskbar">
+          <div class="tb-apps">
+            <i style="--c:#3a76d8"></i><i style="--c:#d9a12b"></i><i style="--c:#3fa36b"></i><i style="--c:#8a55c9"></i><i style="--c:#d0504a"></i>
+          </div>
+          <div class="tb-right">
+            <div class="widget" data-widget>
+              <svg class="ring" viewBox="0 0 24 24">
+                <circle class="ring-track" cx="12" cy="12" r="9.5"/>
+                <circle class="ring-fill" cx="12" cy="12" r="9.5" pathLength="100" data-ring/>
+              </svg>
+              <div class="w-text" data-w-text>
+                <b><span data-w-cost>$0.00</span> <span lang="en">today</span><span lang="th">วันนี้</span></b>
+                <small>5h <span data-w-pct>0.0%</span> · <svg class="w-reset" viewBox="0 0 12 12"><path d="M2.2 6a3.8 3.8 0 1 0 1.1-2.7M2.2 1.6v2h2"/></svg> <span data-w-reset>1:48</span></small>
+              </div>
+            </div>
+            <div class="tray">
+              <svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg>
+              <span class="tray-lang">ENG</span>
+              <svg viewBox="0 0 16 16"><path d="M2 6.5a8.5 8.5 0 0 1 12 0M4.2 8.8a5.3 5.3 0 0 1 7.6 0M6.4 11.1a2.2 2.2 0 0 1 3.2 0"/></svg>
+              <svg viewBox="0 0 16 16"><path d="M2.5 6h2.5l3-2.5v9l-3-2.5H2.5zM10.5 5.5a3.5 3.5 0 0 1 0 5M12.3 3.8a6 6 0 0 1 0 8.4"/></svg>
+            </div>
+            <div class="clock"><span>13:42</span><span>05/12/2026</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="turns" aria-hidden="true">
+        <span lang="en">Taking turns:</span><span lang="th">สลับบัญชี:</span>
+        <span class="turn" data-turn="0">Home</span>
+        <span class="turn" data-turn="1">Work</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Flyout -->
+<section class="band" id="flyout">
+  <div class="wrap split">
+    <div class="split-copy">
+      <h2 class="reveal"><span lang="en">Click it for the whole picture</span><span lang="th">คลิกเดียว เห็นครบ</span></h2>
+      <p class="reveal">
+        <span lang="en">The flyout opens above the meter. Each account gets a card with its 5-hour and weekly limits and when they reset. Below that: today, this week, this month, all time, and how fast you are spending right now.</span>
+        <span lang="th">คลิก<span class="nw">มิเตอร์</span>แล้วจะมีหน้าต่างเล็ก ๆ เด้งขึ้นมา แต่ละบัญชีมีการ์ดของตัวเอง บอกลิมิต 5 ชั่วโมงกับลิมิตรายสัปดาห์พร้อมเวลารีเซ็ต ถัดลงมาเป็นยอดวันนี้ สัปดาห์นี้ เดือนนี้ ยอดทั้งหมด และอัตราการใช้ตอนนี้</span>
+      </p>
+      <ul class="ticks reveal">
+        <li><span lang="en">The tick on the weekly bar is an even pace, so you see at a glance if you are ahead of it.</span><span lang="th">ขีดบนแถบรายสัปดาห์คือจุดที่ควรอยู่ถ้าใช้เท่า ๆ กันทุกวัน ดูแวบเดียวก็รู้ว่าใช้เร็วไปหรือเปล่า</span></li>
+        <li><span lang="en">If the current pace would fill a limit before it resets, Hakari says when.</span><span lang="th">ถ้าใช้ด้วยความเร็วนี้แล้วลิมิตจะเต็มก่อนรีเซ็ต Hakari บอกว่าจะเต็มตอนไหน</span></li>
+        <li><span lang="en">Every source shows its own share: Windows, and each WSL distribution.</span><span lang="th">แยกให้ดูว่าแต่ละแหล่งใช้ไปเท่าไร ทั้ง Windows และ WSL แต่ละ distro</span></li>
+      </ul>
+    </div>
+
+    <figure class="flyout-stage" data-flyout>
+      <p class="sr-only">
+        <span lang="en">Example flyout. Work account: 5-hour limit 15%, resets in 1 h 48 min at 14:30. Weekly limit 94%, even pace 71%, resets Tuesday 22:00. Today $508.90, this week $1,842, this month $4,960, all time $18,240. Burn rate $18.60 per hour. Windows $6,035, WSL Ubuntu-24.04 $2,378.</span>
+        <span lang="th">ตัวอย่างหน้าต่าง<span class="nw">ป๊อปอัป</span> บัญชี Work: ลิมิต 5 ชั่วโมง 15% รีเซ็ตในอีก 1 ชม. 48 นาที ตอน 14:30 ลิมิตรายสัปดาห์ 94% จุดใช้เท่า ๆ กันอยู่ที่ 71% รีเซ็ตวันอังคาร 22:00 วันนี้ $508.90 สัปดาห์นี้ $1,842 เดือนนี้ $4,960 ทั้งหมด $18,240 อัตราการใช้ $18.60 ต่อชั่วโมง Windows $6,035 WSL Ubuntu-24.04 $2,378</span>
+      </p>
+      <div class="flyout" aria-hidden="true">
+        <div class="fo-head">
+          <img src="/favicon.svg" alt="" width="26" height="26">
+          <div><b>Hakari</b><small><span lang="en">2 accounts</span><span lang="th">2 บัญชี</span></small></div>
+        </div>
+        <div class="fo-card fo-collapsed fo-item">
+          <div class="fo-row"><b>Home</b><span class="fo-warn"><span lang="en">5h 86%</span><span lang="th">5 ชม. 86%</span></span></div>
+          <small>home@example.com · $96.10 <span lang="en">today</span><span lang="th">วันนี้</span></small>
+        </div>
+        <div class="fo-card fo-item">
+          <div class="fo-row"><b>Work</b><small>work@example.com</small></div>
+          <div class="limit">
+            <div class="fo-row"><span lang="en">5-hour</span><span lang="th">5 ชั่วโมง</span><b data-count="15" data-format="pct">15.0%</b></div>
+            <div class="bar"><i style="--v:.15"></i></div>
+            <small><span lang="en">Resets in 1 h 48 min · 14:30</span><span lang="th">รีเซ็ตในอีก 1 ชม. 48 นาที · 14:30</span></small>
+          </div>
+          <div class="limit">
+            <div class="fo-row"><span lang="en">Weekly</span><span lang="th">รายสัปดาห์</span><b data-count="94" data-format="pct">94.0%</b></div>
+            <div class="bar bar-warn"><i style="--v:.94"></i><em style="--at:.71"></em></div>
+            <div class="fo-row"><small><span lang="en">Resets Tue 22:00</span><span lang="th">รีเซ็ต อ. 22:00</span></small><small><span lang="en">Even pace 71%</span><span lang="th">ใช้เท่า ๆ กัน 71%</span></small></div>
+          </div>
+        </div>
+        <div class="fo-tiles">
+          <div class="fo-tile fo-item"><small><span lang="en">Today</span><span lang="th">วันนี้</span></small><b data-count="508.90" data-format="money2">$508.90</b></div>
+          <div class="fo-tile fo-item"><small><span lang="en">This week</span><span lang="th">สัปดาห์นี้</span></small><b data-count="1842" data-format="money0">$1,842</b></div>
+          <div class="fo-tile fo-item"><small><span lang="en">This month</span><span lang="th">เดือนนี้</span></small><b data-count="4960" data-format="money0">$4,960</b></div>
+          <div class="fo-tile fo-item"><small><span lang="en">All time</span><span lang="th">ทั้งหมด</span></small><b data-count="18240" data-format="money0">$18,240</b></div>
+        </div>
+        <div class="fo-burn fo-item">
+          <span lang="en">Burn rate</span><span lang="th">อัตราการใช้</span>
+          <svg viewBox="0 0 90 26" class="spark"><path pathLength="1" d="M2 22 L10 18 L17 20 L25 13 L32 16 L40 10 L47 12 L55 7 L62 11 L70 5 L77 8 L88 2"/></svg>
+          <b>$18.60/h</b>
+        </div>
+        <div class="fo-sources fo-item">
+          <div class="fo-row"><span><i class="dot"></i>Windows</span><small>$6,035</small></div>
+          <div class="fo-row"><span><i class="dot"></i>WSL Ubuntu-24.04</span><small>$2,378</small></div>
+        </div>
+      </div>
+      <div class="mini-taskbar" aria-hidden="true">
+        <span class="mini-widget"><svg class="ring" viewBox="0 0 24 24"><circle class="ring-track" cx="12" cy="12" r="9.5"/><circle class="ring-fill" cx="12" cy="12" r="9.5" pathLength="100" style="--p:15"/></svg><b>$508.90</b></span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. Dashboard -->
+<section class="band band-alt" id="dashboard">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal"><span lang="en">A dashboard for the long view</span><span lang="th"><span class="nw">แดชบอร์ด</span>ไว้ดูภาพรวม</span></h2>
+      <p class="reveal">
+        <span lang="en">Daily cost, where the money goes, and which models and projects use the most. Filter by account, source and time range.</span>
+        <span lang="th">ดูค่าใช้จ่ายรายวัน เงินไปหมดกับอะไร โมเดลไหนกับ<span class="nw">โปรเจกต์</span>ไหนใช้เยอะสุด กรองตามบัญชี แหล่งข้อมูล และช่วงเวลาได้</span>
+      </p>
+    </div>
+
+    <figure class="dash reveal" data-dash>
+      <p class="sr-only">
+        <span lang="en">Example dashboard with made-up numbers: cost over 30 days $2,333.92, cache hit rate 98%, a bar chart of daily cost for the last 30 days, the top models by cost, and the top projects by cost.</span>
+        <span lang="th">ตัวอย่าง<span class="nw">แดชบอร์ด</span> ตัวเลขสมมติ: ค่าใช้จ่าย 30 วัน $2,333.92 อัตราใช้แคชซ้ำ 98% กราฟแท่งค่าใช้จ่ายรายวัน 30 วันล่าสุด โมเดลที่ใช้เงินมากสุด และ<span class="nw">โปรเจกต์</span>ที่ใช้เงินมากสุด</span>
+      </p>
+      <div class="win" aria-hidden="true">
+        <div class="win-bar"><img src="/favicon.svg" alt="" width="16" height="16"> Hakari<span class="win-dots"><i></i><i></i><i></i></span></div>
+        <div class="win-body">
+          <nav class="win-nav">
+            <span class="on"><span lang="en">Overview</span><span lang="th">ภาพรวม</span></span>
+            <span><span lang="en">Sessions</span><span lang="th">Session</span></span>
+            <span><span lang="en">Projects</span><span lang="th"><span class="nw">โปรเจกต์</span></span></span>
+            <span><span lang="en">Branches</span><span lang="th">Branch</span></span>
+            <span><span lang="en">Charts</span><span lang="th">กราฟ</span></span>
+            <span><span lang="en">Plan value</span><span lang="th">ความคุ้มของ<span class="nw">แพ็กเกจ</span></span></span>
+          </nav>
+          <div class="win-main">
+            <div class="stats">
+              <div class="stat"><small><span lang="en">Cost · 30 days</span><span lang="th">ค่าใช้จ่าย · 30 วัน</span></small><b>$2,333.92</b></div>
+              <div class="stat"><small><span lang="en">Cache hit rate</span><span lang="th">ใช้แคชซ้ำ</span></small><b>98%</b></div>
+              <div class="stat stat-wide"><small><span lang="en">Where the money goes</span><span lang="th">เงินไปไหน</span></small>
+                <div class="stack"><i style="--w:41;--c:var(--chart-1)"></i><i style="--w:27;--c:var(--chart-2)"></i><i style="--w:22;--c:var(--chart-3)"></i><i style="--w:9;--c:var(--chart-4)"></i><i style="--w:1;--c:var(--chart-5)"></i></div>
+              </div>
+            </div>
+            <div class="panels">
+              <div class="panel panel-chart">
+                <div class="panel-head"><b><span lang="en">Daily cost</span><span lang="th">ค่าใช้จ่ายรายวัน</span></b><small><span lang="en">Last 30 days</span><span lang="th">30 วันล่าสุด</span></small></div>
+                <div class="chart" data-chart></div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><b><span lang="en">By model</span><span lang="th">ตามโมเดล</span></b></div>
+                <ul class="rank">
+                  <li><code>opus-5-5</code><i style="--v:1"></i><span>$1,962</span></li>
+                  <li><code>opus-5</code><i style="--v:.15"></i><span>$301</span></li>
+                  <li><code>sonnet-5-5</code><i style="--v:.04"></i><span>$64</span></li>
+                </ul>
+                <div class="panel-head"><b><span lang="en">By project</span><span lang="th">ตาม<span class="nw">โปรเจกต์</span></span></b></div>
+                <ul class="rank">
+                  <li><code>shop-api</code><i style="--v:1"></i><span>$1,140</span></li>
+                  <li><code>web-app</code><i style="--v:.62"></i><span>$706</span></li>
+                  <li><code>docs</code><i style="--v:.12"></i><span>$138</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <ul class="chips reveal">
+      <li><span lang="en">Models</span><span lang="th">โมเดล</span></li>
+      <li><span lang="en">Projects and their budgets</span><span lang="th"><span class="nw">โปรเจกต์</span>และงบของแต่ละ<span class="nw">โปรเจกต์</span></span></li>
+      <li><span lang="en">Sessions</span><span lang="th">Session</span></li>
+      <li><span lang="en">Git branches</span><span lang="th">Branch ของ Git</span></li>
+      <li><span lang="en">Heat map by hour</span><span lang="th">Heat map รายชั่วโมง</span></li>
+      <li><span lang="en">Plan value</span><span lang="th">ความคุ้มของ<span class="nw">แพ็กเกจ</span></span></li>
+      <li><span lang="en">CSV export</span><span lang="th">ส่งออก CSV</span></li>
+    </ul>
+
+    <details class="shot reveal">
+      <summary><span lang="en">See a real screenshot</span><span lang="th">ดูภาพหน้าจอจริง</span></summary>
+      <img src="/assets/dashboard.png" width="2562" height="1366" loading="lazy" decoding="async"
+           alt="Hakari's dashboard Overview page with made-up numbers: cost, responses, cache hit rate, output tokens, where the money goes, daily cost and cost by model.">
+    </details>
+  </div>
+</section>
+
+<!-- 4. Claude Code sessions -->
+<section class="band" id="sessions">
+  <div class="wrap split split-rev">
+    <div class="split-copy">
+      <h2 class="reveal"><span lang="en">It can warn Claude Code too</span><span lang="th">เตือน Claude Code ให้ด้วยก็ได้</span></h2>
+      <p class="reveal">
+        <span lang="en">Turn on <em>Tell Claude Code sessions</em> and Hakari adds a hook to Claude Code's settings. When a limit gets close, each session gets a short note, so the model can save its work before the limit stops it.</span>
+        <span lang="th">เปิด <em>บอก session ของ Claude Code</em> แล้ว Hakari จะเพิ่ม hook ลงในการตั้งค่าของ Claude Code พอลิมิตใกล้เต็ม ทุก session จะได้โน้ตสั้น ๆ โมเดลจะได้เซฟงานไว้ก่อนโดนลิมิตตัด</span>
+      </p>
+      <ul class="ticks reveal">
+        <li><span lang="en">Off until you switch it on in Settings.</span><span lang="th">ปิดไว้จนกว่าจะเปิดเองในหน้าตั้งค่า</span></li>
+        <li><span lang="en">The first note comes when a limit passes the share you choose, 80% by default.</span><span lang="th">โน้ตแรกมาตอนลิมิตเกินระดับที่เลือกไว้ ค่าเริ่มต้นคือ 80%</span></li>
+        <li><span lang="en">One more note at each higher step, and one when the limit resets.</span><span lang="th">ขึ้นอีกขั้นก็ได้โน้ตอีกครั้ง และได้อีกทีตอนลิมิตรีเซ็ต</span></li>
+        <li><span lang="en">Write your own note if you like. Values in braces, such as <code>{percent}</code>, <code>{resets}</code> and <code>{in}</code>, are filled in each time.</span><span lang="th">เขียนข้อความเองก็ได้ ใส่ค่าในวงเล็บปีกกา เช่น <code>{percent}</code> <code>{resets}</code> <code>{in}</code> แล้ว Hakari เติมตัวเลขให้ทุกครั้ง</span></li>
+        <li><span lang="en">The note goes to the model, not to you, and adds no requests. WSL sessions are not covered yet.</span><span lang="th">โน้ตส่งถึงโมเดล ไม่ได้เด้งมาหาคุณ และไม่เพิ่ม request เลย ตอนนี้ยังไม่รองรับ session ใน WSL</span></li>
+      </ul>
+    </div>
+
+    <figure class="term-stage reveal" data-term>
+      <p class="sr-only">
+        <span lang="en">Example terminal. A Claude Code session receives this note from Hakari: </span>
+        <span lang="th">ตัวอย่าง<span class="nw">เทอร์มินัล</span> session ของ Claude Code ได้รับโน้ตนี้จาก Hakari: </span>
+        <span data-note-full>Hakari usage note for this Claude account: the 5-hour limit is at 92%, resets 22:30 local time (in 1 h 30 min). When a limit reaches 100%, requests are refused until it resets. Before starting long work, save progress (commit, or write down what is done and what is next) so the work can carry on after the reset.</span>
+      </p>
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span><span>PowerShell</span></div>
+        <div class="term-body">
+          <p><span class="t-dim">PS C:\code\shop-api&gt;</span> claude</p>
+          <p class="t-user">&gt; finish the checkout refactor and run the tests</p>
+          <p class="t-hook"><span class="t-tag">hook</span> <span class="t-dim">UserPromptSubmit · Hakari</span></p>
+          <p class="t-note"><span data-note-typed></span><span class="caret"></span></p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-small term-replay" data-term-replay>
+        <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5v2.5h2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span lang="en">Play again</span><span lang="th">เล่นอีกครั้ง</span>
+      </button>
+    </figure>
+  </div>
+</section>
+
+<!-- 5. Alert sounds -->
+<section class="band band-alt" id="sounds">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal"><span lang="en">Nine alert sounds, made on the spot</span><span lang="th">เสียงเตือน 9 แบบ</span></h2>
+      <p class="reveal">
+        <span lang="en">When a limit passes a level you set, or resets, Hakari can play a sound. The app makes its sounds itself from a few notes, so no sound files ship with it. The buttons below make them the same way in your browser. You can also pick your own sound file and set the volume.</span>
+        <span lang="th">พอลิมิตเกินระดับที่ตั้งไว้หรือรีเซ็ต Hakari เล่นเสียงบอกได้ เสียงในแอปสร้างขึ้นเองจากโน้ตไม่กี่ตัว ไม่ต้องมีไฟล์เสียงติดมา ปุ่มข้างล่างก็สร้างเสียงแบบเดียวกันใน<span class="nw">เบราว์เซอร์</span> กดฟังได้เลย จะใช้ไฟล์เสียงของตัวเองและปรับความดังก็ได้</span>
+      </p>
+    </div>
+    <div class="sounds" data-sounds>
+      <button type="button" class="sound" data-sound="chime"><span class="s-notes" aria-hidden="true"></span><b>Chime</b><small lang="th">กริ๊ง</small></button>
+      <button type="button" class="sound" data-sound="soft"><span class="s-notes" aria-hidden="true"></span><b>Soft</b><small lang="th">นุ่ม</small></button>
+      <button type="button" class="sound" data-sound="ping"><span class="s-notes" aria-hidden="true"></span><b>Ping</b><small lang="th">ปิ๊ง</small></button>
+      <button type="button" class="sound" data-sound="bell"><span class="s-notes" aria-hidden="true"></span><b>Bell</b><small lang="th">ระฆัง</small></button>
+      <button type="button" class="sound" data-sound="marimba"><span class="s-notes" aria-hidden="true"></span><b>Marimba</b><small lang="th"><span class="nw">มาริมบา</span></small></button>
+      <button type="button" class="sound" data-sound="droplet"><span class="s-notes" aria-hidden="true"></span><b>Droplet</b><small lang="th">หยดน้ำ</small></button>
+      <button type="button" class="sound" data-sound="sparkle"><span class="s-notes" aria-hidden="true"></span><b>Sparkle</b><small lang="th">ประกาย</small></button>
+      <button type="button" class="sound" data-sound="doorbell"><span class="s-notes" aria-hidden="true"></span><b>Doorbell</b><small lang="th">กริ่งประตู</small></button>
+      <button type="button" class="sound" data-sound="knock"><span class="s-notes" aria-hidden="true"></span><b>Knock</b><small lang="th">เคาะ</small></button>
+    </div>
+    <div class="volume reveal">
+      <label for="volume"><span lang="en">Volume</span><span lang="th">ความดัง</span></label>
+      <input id="volume" type="range" min="0" max="100" value="60" data-volume>
+      <output for="volume" data-volume-out>60</output>
+    </div>
+    <p class="fine center" data-audio-note hidden><span lang="en">This browser cannot play Web Audio.</span><span lang="th"><span class="nw">เบราว์เซอร์</span>นี้เล่น Web Audio ไม่ได้</span></p>
+  </div>
+</section>
+
+<!-- 6. Features -->
+<section class="band" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal"><span lang="en">What else it does</span><span lang="th">ทำอะไรได้อีก</span></h2>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <h3><span lang="en">Every account, every place</span><span lang="th">ทุกบัญชี ทุกที่</span></h3>
+        <p><span lang="en">Windows, each WSL distribution and any extra config folder you add, for every signed-in account, in one total.</span><span lang="th">รวม Windows, WSL ทุก distro และโฟลเดอร์ config ที่เพิ่มเอง ของทุกบัญชีที่ล็อกอินไว้ เป็นยอดเดียว</span></p>
+      </article>
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
+        <h3><span lang="en">Cache priced right</span><span lang="th">คิดราคาแคชถูกต้อง</span></h3>
+        <p><span lang="en">5-minute and 1-hour cache writes cost different amounts, and so do long prompts and fast mode. Hakari prices each one apart.</span><span lang="th">เขียนแคช 5 นาทีกับ 1 ชั่วโมงราคาไม่เท่ากัน prompt ยาว ๆ กับ fast mode ก็เหมือนกัน Hakari แยกคิดให้ทุกแบบ</span></p>
+      </article>
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>
+        <h3><span lang="en">Prices update themselves</span><span lang="th">ราคา<span class="nw">อัปเดต</span>เอง</span></h3>
+        <p><span lang="en">Hakari checks for new prices once a day. When a new model turns up in your logs, it gets a price without waiting for an app update.</span><span lang="th">เช็กราคาใหม่วันละครั้ง พอมีโมเดลใหม่โผล่ในล็อก ก็ได้ราคาเลยโดยไม่ต้องรอ<span class="nw">อัปเดต</span>แอป</span></p>
+      </article>
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>
+        <h3><span lang="en">Limits, alerts, a forecast</span><span lang="th">ลิมิต การเตือน และพยากรณ์</span></h3>
+        <p><span lang="en">Get an alert at the levels you pick and see when the current pace would fill a limit. Set a daily and a monthly budget, and a monthly one per project.</span><span lang="th">ตั้งให้เตือนที่ระดับไหนก็ได้ และรู้ว่าถ้าใช้ด้วยความเร็วนี้ลิมิตจะเต็มตอนไหน ตั้งงบรายวัน รายเดือน และงบรายเดือนแยกแต่ละ<span class="nw">โปรเจกต์</span>ได้</span></p>
+      </article>
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M9 8v8M15 8v8"/></svg>
+        <h3><span lang="en">Your own taskbar layout</span><span lang="th">จัดหน้าตาบน<span class="nw">ทาสก์บาร์</span>เอง</span></h3>
+        <p><span lang="en">Start from a template, arrange slots with a ring, a sparkline or thin bars, or write your own text format with any value Hakari knows.</span><span lang="th">เริ่มจาก<span class="nw">เทมเพลต</span> จัดช่องเองจะใส่วงแหวน กราฟเส้นเล็ก ๆ หรือแถบบางก็ได้ หรือเขียนรูปแบบข้อความเองด้วยค่าที่ Hakari มีให้</span></p>
+      </article>
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5z" class="fill"/></svg>
+        <h3><span lang="en">Readable on any wallpaper</span><span lang="th">อ่านออกทุกพื้นหลัง</span></h3>
+        <p><span lang="en">The widget's text color follows what is behind it, or a color you choose.</span><span lang="th">สีตัวอักษรเปลี่ยนตามสิ่งที่อยู่ข้างหลัง<span class="nw">วิดเจ็ต</span> หรือจะเลือกสีเองก็ได้</span></p>
+      </article>
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="11" height="8" rx="1.5"/><rect x="15" y="7" width="7" height="10" rx="1.5"/><path d="M6 17h3"/></svg>
+        <h3><span lang="en">Centered taskbars, more screens</span><span lang="th"><span class="nw">ทาสก์บาร์</span>ตรงกลาง หลายจอ</span></h3>
+        <p><span lang="en">With centered icons it uses the free left end. With no room at all it turns compact, then moves into the tray. It can show on every display.</span><span lang="th">ถ้าไอคอนอยู่ตรงกลาง Hakari จะไปอยู่ฝั่งซ้ายที่ว่าง ถ้าไม่มีที่เลยก็ย่อเหลือแบบ<span class="nw">กะทัดรัด</span> แล้วย้ายไปอยู่ในถาดไอคอน จะให้แสดงทุกจอก็ได้</span></p>
+      </article>
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <h3><span lang="en">Dashboard pages</span><span lang="th">หน้า<span class="nw">แดชบอร์ด</span></span></h3>
+        <p><span lang="en">Models, projects, sessions, branches, a heat map, plan value, and a CSV export of whatever the filter shows.</span><span lang="th">โมเดล <span class="nw">โปรเจกต์</span> session branch heat map ความคุ้มของ<span class="nw">แพ็กเกจ</span> และส่งออก CSV ตามที่กรองไว้</span></p>
+      </article>
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9M7.5 3v2M5 5c0 4 3 7 6 8M10 5c0 4-3 8-6 9M13 21l4-10 4 10M14.5 17.5h5"/></svg>
+        <h3><span lang="en">English, Thai, any currency</span><span lang="th">ไทย อังกฤษ <span class="nw">สกุลเงิน</span>ไหนก็ได้</span></h3>
+        <p><span lang="en">Costs in the currency you pick, at daily exchange rates. Light, dark and high contrast themes.</span><span lang="th">แสดงค่าใช้จ่ายเป็น<span class="nw">สกุลเงิน</span>ที่เลือก ใช้<span class="nw">อัตราแลกเปลี่ยน</span>รายวัน มีธีมสว่าง มืด และ<span class="nw">คอนทราสต์</span>สูง</span></p>
+      </article>
+      <article class="card reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg>
+        <h3><span lang="en">Light on your PC</span><span lang="th">ไม่หน่วงเครื่อง</span></h3>
+        <p><span lang="en">It runs at low priority, reads only the new lines of each log and never starts WSL by itself.</span><span lang="th">รันแบบ priority ต่ำ อ่านเฉพาะบรรทัดใหม่ในล็อก และไม่เปิด WSL ขึ้นมาเอง</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Privacy -->
+<section class="band band-alt" id="privacy">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal"><span lang="en">Your prompts stay yours</span><span lang="th">prompt ของคุณไม่ไปไหน</span></h2>
+    </div>
+    <ul class="privacy">
+      <li class="reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM9 12h6M9 16h4"/></svg>
+        <p><span lang="en">Hakari reads token counts, model names and times from Claude Code's logs on your PC. Never the text of your prompts or the replies.</span><span lang="th">Hakari อ่านจำนวน token ชื่อโมเดล และเวลา จากล็อกของ Claude Code ในเครื่อง ไม่อ่านข้อความใน prompt หรือคำตอบเลย</span></p>
+      </li>
+      <li class="reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/></svg>
+        <p><span lang="en">Everything stays in <code>%LOCALAPPDATA%\Hakari</code>. Nothing is uploaded, and there is no telemetry.</span><span lang="th">ทุกอย่างเก็บอยู่ใน <code>%LOCALAPPDATA%\Hakari</code> ไม่<span class="nw">อัปโหลด</span>อะไรออกไปเลย และไม่เก็บสถิติการใช้งาน</span></p>
+      </li>
+      <li class="reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M17 5l2 2M15 7l2 2"/></svg>
+        <p><span lang="en">Limits come from your account, through the sign-in Claude Code already keeps on your PC, and only for accounts where you turn limits on.</span><span lang="th">ลิมิตดึงมาจากบัญชีโดยตรง ผ่านการล็อกอินที่ Claude Code เก็บไว้ในเครื่องอยู่แล้ว และดึงเฉพาะบัญชีที่คุณเปิดใช้ลิมิตเท่านั้น</span></p>
+      </li>
+      <li class="reveal">
+        <svg class="card-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></svg>
+        <p><span lang="en">Its other requests fetch prices, exchange rates and updates. None of them carry your usage.</span><span lang="th">request อื่นมีแค่ดึงราคา <span class="nw">อัตราแลกเปลี่ยน</span> และ<span class="nw">อัปเดต</span> ไม่มีอันไหนส่งข้อมูลการใช้งานออกไป</span></p>
+      </li>
+    </ul>
+    <p class="center reveal"><a class="link-arrow" href="https://github.com/PHUICMT/hakari/blob/master/docs/PRIVACY.md"><span lang="en">Read the full privacy policy</span><span lang="th">อ่านนโยบายความเป็นส่วนตัวฉบับเต็ม (ภาษาอังกฤษ)</span></a></p>
+  </div>
+</section>
+
+<!-- 8. Install -->
+<section class="band" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal"><span lang="en">Install</span><span lang="th">ติดตั้ง</span></h2>
+      <p class="reveal"><span lang="en">Free everywhere. Pick one. Windows 10 version 2004 or later, x64 or Arm64.</span><span lang="th">ฟรีทุกช่องทาง เลือกทางเดียวพอ ใช้ได้กับ Windows 10 เวอร์ชัน 2004 ขึ้นไป ทั้ง x64 และ Arm64</span></p>
+    </div>
+    <div class="installs">
+      <div class="install reveal">
+        <h3>Microsoft Store</h3>
+        <p><span lang="en">Hakari - Usage Meter. Updates come through the Store.</span><span lang="th">Hakari - Usage Meter <span class="nw">อัปเดต</span>ผ่าน Store เอง</span></p>
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NFVF39T2447"><span lang="en">Open in Microsoft Store</span><span lang="th">เปิดใน Microsoft Store</span></a>
+      </div>
+      <div class="install reveal">
+        <h3>winget</h3>
+        <p><span lang="en">One line in a terminal.</span><span lang="th">พิมพ์บรรทัดเดียวใน<span class="nw">เทอร์มินัล</span></span></p>
+        <div class="cmd">
+          <code data-copy-source>winget install PHUICMT.Hakari</code>
+          <button type="button" class="btn btn-small" data-copy>
+            <span data-copy-idle><span lang="en">Copy</span><span lang="th">คัดลอก</span></span>
+            <span data-copy-done hidden><span lang="en">Copied</span><span lang="th">คัดลอกแล้ว</span></span>
+          </button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-copy-status></p>
+      </div>
+      <div class="install reveal">
+        <h3>Zip</h3>
+        <p><span lang="en">Unzip where you keep apps and run <code>Hakari.exe</code>. Nothing else to install. It updates itself from the flyout.</span><span lang="th">แตกไฟล์ไว้ที่ไหนก็ได้แล้วเปิด <code>Hakari.exe</code> ไม่ต้องลงอะไรเพิ่ม <span class="nw">อัปเดต</span>ตัวเองได้จากหน้าต่าง<span class="nw">ป๊อปอัป</span></span></p>
+        <a class="btn" href="https://github.com/PHUICMT/hakari/releases/latest"><span lang="en">Download x64 or Arm64</span><span lang="th"><span class="nw">ดาวน์โหลด</span> x64 หรือ Arm64</span></a>
+        <p class="fine"><span lang="en">The zip is not code-signed yet, so SmartScreen may warn on first run: choose More info, then Run anyway.</span><span lang="th">ไฟล์ zip ยังไม่ได้เซ็นโค้ด ตอนเปิดครั้งแรก SmartScreen อาจเตือน ให้กด More info แล้วกด Run anyway</span></p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <details class="reveal">
+        <summary><span lang="en">What does Hakari count?</span><span lang="th">Hakari นับอะไรบ้าง</span></summary>
+        <div class="faq-body">
+          <p><span lang="en">Cost and tokens come from the logs Claude Code writes on this PC, in Windows, WSL and any folder you add. Claude Code on another PC or in the cloud is not in them. The usage limits come from your account, so they include everything.</span><span lang="th">ค่าใช้จ่ายกับจำนวน token มาจากล็อกที่ Claude Code เขียนไว้ในเครื่องนี้ ทั้งใน Windows, WSL และโฟลเดอร์ที่เพิ่มเอง ถ้าใช้ Claude Code บนเครื่องอื่นหรือบนคลาวด์ จะไม่นับรวมในยอดนี้ ส่วนลิมิตมาจากบัญชี เลยรวมทุกที่</span></p>
+        </div>
+      </details>
+      <details class="reveal">
+        <summary><span lang="en">Is the cost what I pay?</span><span lang="th">ยอดเงินคือที่จ่ายจริงไหม</span></summary>
+        <div class="faq-body">
+          <p><span lang="en">No. It is what the same tokens would cost at API prices. On a subscription you pay the plan's price; the Plan value page compares the two.</span><span lang="th">ไม่ใช่ เป็นราคาที่ token เท่านี้จะเสียถ้าจ่ายตามราคา API ถ้าใช้แบบสมัครสมาชิก คุณจ่ายตามราคา<span class="nw">แพ็กเกจ</span> หน้าความคุ้มของ<span class="nw">แพ็กเกจ</span>จะเทียบสองตัวเลขนี้ให้ดู</span></p>
+        </div>
+      </details>
+      <details class="reveal">
+        <summary><span lang="en">Will it start my WSL distributions?</span><span lang="th">จะเปิด WSL ขึ้นมาเองไหม</span></summary>
+        <div class="faq-body">
+          <p><span lang="en">No. By default Hakari only reads distributions that are already running. Open one once, or change this under Settings, Sources.</span><span lang="th">ไม่เปิด ค่าเริ่มต้นจะอ่านเฉพาะ distro ที่รันอยู่แล้ว ถ้าอยากให้อ่าน เปิด distro นั้นสักครั้ง หรือไปเปลี่ยนในหน้าตั้งค่า ส่วนแหล่งข้อมูล</span></p>
+        </div>
+      </details>
+      <details class="reveal">
+        <summary><span lang="en">It shows no numbers</span><span lang="th">ไม่มีตัวเลขขึ้นเลย</span></summary>
+        <div class="faq-body">
+          <p><span lang="en">Hakari looks for <code>.claude</code> folders in your user folder and in WSL. Use Claude Code once and the numbers appear, or add a folder under Settings, Sources, Extra config folders.</span><span lang="th">Hakari หาโฟลเดอร์ <code>.claude</code> ในโฟลเดอร์ผู้ใช้และใน WSL ลองใช้ Claude Code สักครั้งแล้วตัวเลขจะขึ้น หรือเพิ่มโฟลเดอร์เองในหน้าตั้งค่า ส่วนแหล่งข้อมูล</span></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#top"><img src="/favicon.svg" alt="" width="24" height="24"><span class="brand-name">Hakari</span></a>
+      <p class="fine"><span lang="en">A taskbar meter and dashboard for Claude Code. Free and open source under the MIT licence.</span><span lang="th"><span class="nw">มิเตอร์</span>บน<span class="nw">ทาสก์บาร์</span>และ<span class="nw">แดชบอร์ด</span>สำหรับ Claude Code ฟรีและเปิดซอร์สภายใต้สัญญาอนุญาต MIT</span></p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="https://github.com/PHUICMT/hakari">GitHub</a></li>
+      <li><a href="https://github.com/PHUICMT/hakari/blob/master/docs/PRIVACY.md"><span lang="en">Privacy</span><span lang="th">ความเป็นส่วนตัว</span></a></li>
+      <li><a href="https://github.com/PHUICMT/hakari/issues"><span lang="en">Help and bug reports</span><span lang="th">ขอความช่วยเหลือ แจ้งปัญหา</span></a></li>
+      <li><a href="https://github.com/PHUICMT/hakari/blob/master/LICENSE"><span lang="en">MIT licence</span><span lang="th">สัญญาอนุญาต MIT</span></a></li>
+    </ul>
+    <div class="lang-switch" role="group" aria-label="Language / ภาษา">
+      <button type="button" data-set-lang="th" aria-pressed="false">ไทย</button>
+      <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="trademark">
+      <span lang="en">Hakari is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC.</span>
+      <span lang="th">Hakari ไม่มีส่วนเกี่ยวข้องกับ Anthropic และ Anthropic ไม่ได้รับรอง Hakari ส่วน Claude เป็นเครื่องหมายการค้าของ Anthropic, PBC</span>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  // A static site: every file in this folder is served as it is, with no worker code in front of it.
+  // Anything unknown gets 404.html. .assetsignore keeps this file and the README off the web.
+  "name": "hakari-site",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "hakari.phu-space.com", "custom_domain": true }]
+}
