@@ -21,8 +21,32 @@
     var b = e.target.closest && e.target.closest('[data-set-lang]')
     if (!b) return
     var v = b.getAttribute('data-set-lang')
+    if (v === document.documentElement.getAttribute('data-lang')) return
     remember(v)
-    use(v)
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || calm) { use(v); placePills(); return }
+    document.startViewTransition(function () { use(v); placePills() })
   })
-  document.addEventListener('DOMContentLoaded', function () { use(document.documentElement.getAttribute('data-lang')) })
+  // Slides each switch's pill under its pressed button.
+  function placePills() {
+    var switches = document.querySelectorAll('.lang-switch')
+    for (var i = 0; i < switches.length; i++) {
+      var pressed = switches[i].querySelector('[aria-pressed="true"]')
+      if (!pressed || !pressed.offsetWidth) continue
+      switches[i].style.setProperty('--pill-x', pressed.offsetLeft + 'px')
+      switches[i].style.setProperty('--pill-w', pressed.offsetWidth + 'px')
+      switches[i].classList.add('pill-on')
+    }
+  }
+  function readyPills() {
+    var switches = document.querySelectorAll('.lang-switch')
+    for (var i = 0; i < switches.length; i++) switches[i].classList.add('pill-ready')
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    use(document.documentElement.getAttribute('data-lang'))
+    placePills()
+    requestAnimationFrame(function () { requestAnimationFrame(readyPills) })
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePills)
+    window.addEventListener('resize', placePills)
+  })
 })()

@@ -184,8 +184,36 @@ code { font-family: var(--font-mono); font-size: .9em; }
 }
 .top-nav a:hover { background: var(--accent-soft); color: var(--ink); }
 .lang-switch {
+  position: relative; isolation: isolate;
   display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line-strong);
   border-radius: 999px; background: var(--surface);
+}
+/* The pressed pill slides between the choices; lang.js sets where it sits. */
+.lang-switch::before {
+  content: ""; position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 0;
+  width: var(--pill-w, 0); transform: translateX(var(--pill-x, 0));
+  border-radius: 999px; background: var(--accent); opacity: 0;
+}
+.lang-switch.pill-on::before { opacity: 1; }
+.lang-switch.pill-ready::before {
+  transition: transform var(--duration-slow, 360ms) cubic-bezier(.3, 1.3, .5, 1),
+    width var(--duration-slow, 360ms) cubic-bezier(.3, 1.3, .5, 1);
+}
+.lang-switch.pill-on button[aria-pressed="true"] { background: transparent; }
+.top .lang-switch { view-transition-name: lang-switch-top; }
+.foot .lang-switch { view-transition-name: lang-switch-foot; }
+
+/* Switching language: the old words fade and blur away, the new ones rise in. */
+::view-transition-old(root) { animation: lang-out 180ms cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: lang-in 380ms cubic-bezier(.2, .8, .2, 1) 60ms both; }
+::view-transition-old(lang-switch-top), ::view-transition-old(lang-switch-foot) { display: none; }
+::view-transition-new(lang-switch-top), ::view-transition-new(lang-switch-foot) { animation: none; }
+::view-transition-group(lang-switch-top), ::view-transition-group(lang-switch-foot) { animation: none; }
+@keyframes lang-out { to { opacity: 0; filter: blur(4px); transform: translateY(-4px); } }
+@keyframes lang-in { from { opacity: 0; filter: blur(4px); transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .lang-switch.pill-ready::before { transition: none; }
 }
 .lang-switch button {
   font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-muted); background: transparent;
