@@ -20,6 +20,7 @@
 <script src="/assets/sounds.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/details.js" defer></script>
+<script src="/assets/icons.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปที่เนื้อหา</span></a>
@@ -123,9 +124,9 @@
         <span lang="th">คลิกซ้ายที่<span class="nw">มิเตอร์</span> flyout จะเปิดขึ้นมาด้านบน แต่ละบัญชีมีการ์ดแสดง limit 5 ชั่วโมงกับ limit รายสัปดาห์ พร้อมเวลารีเซ็ต ใต้การ์ดเป็นยอดวันนี้ สัปดาห์นี้ เดือนนี้ ยอดรวมทั้งหมด และอัตราการใช้ตอนนี้</span>
       </p>
       <ul class="ticks reveal">
-        <li><span lang="en">The tick on the weekly bar marks an even pace through the week. If the bar is past the tick, you are using the limit faster than that.</span><span lang="th">ขีดบนแถบรายสัปดาห์คือจุดที่ควรอยู่ถ้าใช้เท่า ๆ กันทุกวัน ถ้าแถบเลยขีดไปแล้ว แปลว่าใช้เร็วกว่านั้น</span></li>
-        <li><span lang="en">If the current pace would use up a limit before it resets, Hakari shows when that will happen.</span><span lang="th">ถ้าใช้ต่อด้วยความเร็วนี้แล้ว limit จะเต็มก่อนรีเซ็ต Hakari จะบอกว่าเต็มตอนไหน</span></li>
-        <li><span lang="en">Cost is split by source: Windows and each WSL distribution.</span><span lang="th">แยกยอดตามแหล่งข้อมูล ทั้ง Windows และ WSL แต่ละ distro</span></li>
+        <li data-icon="pace"><span lang="en">The tick on the weekly bar marks an even pace through the week. If the bar is past the tick, you are using the limit faster than that.</span><span lang="th">ขีดบนแถบรายสัปดาห์คือจุดที่ควรอยู่ถ้าใช้เท่า ๆ กันทุกวัน ถ้าแถบเลยขีดไปแล้ว แปลว่าใช้เร็วกว่านั้น</span></li>
+        <li data-icon="forecast"><span lang="en">If the current pace would use up a limit before it resets, Hakari shows when that will happen.</span><span lang="th">ถ้าใช้ต่อด้วยความเร็วนี้แล้ว limit จะเต็มก่อนรีเซ็ต Hakari จะบอกว่าเต็มตอนไหน</span></li>
+        <li data-icon="split"><span lang="en">Cost is split by source: Windows and each WSL distribution.</span><span lang="th">แยกยอดตามแหล่งข้อมูล ทั้ง Windows และ WSL แต่ละ distro</span></li>
       </ul>
     </div>
 
@@ -250,13 +251,13 @@
     </figure>
 
     <ul class="chips reveal">
-      <li><span lang="en">Models</span><span lang="th">โมเดล</span></li>
-      <li><span lang="en">Project budgets</span><span lang="th">งบราย<span class="nw">โปรเจกต์</span></span></li>
-      <li><span lang="en">Sessions</span><span lang="th">Session</span></li>
-      <li><span lang="en">Git branches</span><span lang="th">Git branch</span></li>
-      <li><span lang="en">Hourly heat map</span><span lang="th">Heat map รายชั่วโมง</span></li>
-      <li><span lang="en">Plan value</span><span lang="th">ความคุ้มของแผน</span></li>
-      <li><span lang="en">CSV export</span><span lang="th">ส่งออก CSV</span></li>
+      <li data-icon="cube"><span lang="en">Models</span><span lang="th">โมเดล</span></li>
+      <li data-icon="wallet"><span lang="en">Project budgets</span><span lang="th">งบราย<span class="nw">โปรเจกต์</span></span></li>
+      <li data-icon="list"><span lang="en">Sessions</span><span lang="th">Session</span></li>
+      <li data-icon="branch"><span lang="en">Git branches</span><span lang="th">Git branch</span></li>
+      <li data-icon="heat"><span lang="en">Hourly heat map</span><span lang="th">Heat map รายชั่วโมง</span></li>
+      <li data-icon="scale"><span lang="en">Plan value</span><span lang="th">ความคุ้มของแผน</span></li>
+      <li data-icon="table"><span lang="en">CSV export</span><span lang="th">ส่งออก CSV</span></li>
     </ul>
 
     <details class="shot reveal">
@@ -277,11 +278,11 @@
         <span lang="th">เปิด <em>บอก session ของ Claude Code</em> ในหน้าตั้งค่า หมวดการแจ้งเตือน แล้ว Hakari จะเพิ่ม hook ลงในการตั้งค่าของ Claude Code ในเครื่องนี้ พอ limit ใกล้เต็ม ทุก session จะได้โน้ตสั้น ๆ โมเดลจะได้เซฟงานไว้ก่อนที่ request จะโดนปฏิเสธ</span>
       </p>
       <ul class="ticks reveal">
-        <li><span lang="en">Off by default.</span><span lang="th">ค่าเริ่มต้นคือปิด</span></li>
-        <li><span lang="en">The first note arrives when a limit passes the level you set (80% by default).</span><span lang="th">โน้ตแรกมาตอน limit เกินระดับที่ตั้งไว้ (ค่าเริ่มต้น 80%)</span></li>
-        <li><span lang="en">Another note follows at each higher level, and one more when the limit resets.</span><span lang="th">เกินระดับถัดไปก็ได้โน้ตอีกครั้ง และได้อีกทีตอน limit รีเซ็ต</span></li>
-        <li><span lang="en">You can replace the note with your own text. Placeholders such as <code>{percent}</code>, <code>{resets}</code> and <code>{in}</code> are filled in each time.</span><span lang="th">จะเขียนข้อความเองก็ได้ ใส่ตัวแปรในวงเล็บปีกกา เช่น <code>{percent}</code> <code>{resets}</code> <code>{in}</code> แล้ว Hakari จะเติมค่าให้ทุกครั้ง</span></li>
-        <li><span lang="en">The note goes to the model, not to you. It uses the limits Hakari already reads, so it makes no extra requests. WSL sessions are not supported yet.</span><span lang="th">โน้ตนี้ส่งให้โมเดล ไม่ได้เด้งมาหาคุณ และใช้ข้อมูล limit ที่ Hakari อ่านอยู่แล้ว เลยไม่มี request เพิ่ม ตอนนี้ยังไม่รองรับ session ใน WSL</span></li>
+        <li data-icon="power"><span lang="en">Off by default.</span><span lang="th">ค่าเริ่มต้นคือปิด</span></li>
+        <li data-icon="gauge"><span lang="en">The first note arrives when a limit passes the level you set (80% by default).</span><span lang="th">โน้ตแรกมาตอน limit เกินระดับที่ตั้งไว้ (ค่าเริ่มต้น 80%)</span></li>
+        <li data-icon="steps"><span lang="en">Another note follows at each higher level, and one more when the limit resets.</span><span lang="th">เกินระดับถัดไปก็ได้โน้ตอีกครั้ง และได้อีกทีตอน limit รีเซ็ต</span></li>
+        <li data-icon="braces"><span lang="en">You can replace the note with your own text. Placeholders such as <code>{percent}</code>, <code>{resets}</code> and <code>{in}</code> are filled in each time.</span><span lang="th">จะเขียนข้อความเองก็ได้ ใส่ตัวแปรในวงเล็บปีกกา เช่น <code>{percent}</code> <code>{resets}</code> <code>{in}</code> แล้ว Hakari จะเติมค่าให้ทุกครั้ง</span></li>
+        <li data-icon="note"><span lang="en">The note goes to the model, not to you. It uses the limits Hakari already reads, so it makes no extra requests. WSL sessions are not supported yet.</span><span lang="th">โน้ตนี้ส่งให้โมเดล ไม่ได้เด้งมาหาคุณ และใช้ข้อมูล limit ที่ Hakari อ่านอยู่แล้ว เลยไม่มี request เพิ่ม ตอนนี้ยังไม่รองรับ session ใน WSL</span></li>
       </ul>
     </div>
 
@@ -446,26 +447,26 @@
     </div>
     <div class="installs">
       <div class="install reveal">
-        <h3>Microsoft Store</h3>
+        <h3><img class="h3-store" src="/assets/store-icon.svg" alt="" width="26" height="26">Microsoft Store</h3>
         <p><span lang="en">Listed as Hakari - Usage Meter. The Store installs updates automatically.</span><span lang="th">ใน Store ใช้ชื่อ Hakari - Usage Meter และ<span class="nw">อัปเดต</span>ผ่าน Store อัตโนมัติ</span></p>
         <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NFVF39T2447"><img class="store-icon" src="/assets/store-icon.svg" alt="" width="22" height="22"><span lang="en">Open in Microsoft Store</span><span lang="th">เปิดใน Microsoft Store</span></a>
       </div>
       <div class="install reveal">
-        <h3>winget</h3>
+        <h3 data-icon="terminal">winget</h3>
         <p><span lang="en">Run this in a terminal.</span><span lang="th">รันคำสั่งนี้ใน<span class="nw">เทอร์มินัล</span></span></p>
         <div class="cmd">
           <code data-copy-source>winget install PHUICMT.Hakari</code>
           <button type="button" class="btn btn-small" data-copy>
-            <span data-copy-idle><span lang="en">Copy</span><span lang="th">คัดลอก</span></span>
-            <span data-copy-done hidden><span lang="en">Copied</span><span lang="th">คัดลอกแล้ว</span></span>
+            <span data-copy-idle data-icon="copy"><span lang="en">Copy</span><span lang="th">คัดลอก</span></span>
+            <span data-copy-done data-icon="check" hidden><span lang="en">Copied</span><span lang="th">คัดลอกแล้ว</span></span>
           </button>
         </div>
         <p class="sr-only" aria-live="polite" data-copy-status></p>
       </div>
       <div class="install reveal">
-        <h3>Zip</h3>
+        <h3 data-icon="archive">Zip</h3>
         <p><span lang="en">Unzip it where you keep apps and run <code>Hakari.exe</code>. .NET and the Windows App SDK are included, so there is nothing else to install. Updates install from the flyout.</span><span lang="th">แตกไฟล์ไว้ในโฟลเดอร์ที่เก็บแอป แล้วเปิด <code>Hakari.exe</code> มี .NET และ Windows App SDK มาในตัว ไม่ต้องติดตั้งอะไรเพิ่ม <span class="nw">อัปเดต</span>ได้จาก flyout</span></p>
-        <a class="btn" href="https://github.com/PHUICMT/hakari/releases/latest"><span lang="en">Download x64 or Arm64</span><span lang="th"><span class="nw">ดาวน์โหลด</span> x64 หรือ Arm64</span></a>
+        <a class="btn" data-icon="download" href="https://github.com/PHUICMT/hakari/releases/latest"><span lang="en">Download x64 or Arm64</span><span lang="th"><span class="nw">ดาวน์โหลด</span> x64 หรือ Arm64</span></a>
         <p class="fine"><span lang="en">The zip is not code-signed yet, so SmartScreen may show a warning on first run. Choose More info, then Run anyway.</span><span lang="th">ไฟล์ zip ยังไม่ได้เซ็นโค้ด ตอนเปิดครั้งแรก SmartScreen อาจขึ้นเตือน ให้กด More info แล้วกด Run anyway</span></p>
       </div>
     </div>

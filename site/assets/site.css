@@ -356,6 +356,12 @@ code { font-family: var(--font-mono); font-size: .9em; }
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 5px var(--accent-soft), inset 0 0 0 16px var(--accent);
 }
+.ticks li[data-icon] { padding-left: 42px; }
+.ticks li[data-icon]::before { display: none; }
+.ticks li > .ico {
+  position: absolute; left: 0; top: .1em; width: 30px; height: 30px; padding: 6px; border-radius: 8px;
+  background: var(--accent-soft); stroke: var(--accent);
+}
 .ticks code, .privacy code, .faq code, .install code { background: var(--accent-soft); color: var(--ink); padding: 1px 5px; border-radius: 4px; }
 
 /* Flyout mock */
@@ -723,4 +729,34 @@ code { font-family: var(--font-mono); font-size: .9em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ring-fill { transition-duration: var(--duration-slow); }
+}
+
+/* Line icons from icons.js; they draw themselves in when their section appears. */
+.ico { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.chips li[data-icon] { display: inline-flex; align-items: center; gap: 7px; }
+.chips .ico { width: 16px; height: 16px; stroke: var(--accent); }
+.install h3 { display: flex; align-items: center; gap: 10px; }
+.install h3 .ico { width: 34px; height: 34px; padding: 6px; border-radius: 9px; background: var(--accent-soft); stroke: var(--accent); }
+.h3-store { width: 34px; height: 34px; padding: 6px; border-radius: 9px; background: var(--accent-soft); }
+.btn .ico { width: 18px; height: 18px; }
+[data-copy-idle], [data-copy-done] { display: inline-flex; align-items: center; gap: 6px; }
+[data-copy-idle] .ico, [data-copy-done] .ico { width: 15px; height: 15px; }
+[data-copy-done][hidden] { display: none; }
+[data-copy-done] .ico { stroke: var(--ok, #3fb37f); }
+.js .reveal .ico > *, .js .reveal .card-i > * { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .reveal.is-in .ico > *, .js .reveal.is-in .card-i > * {
+  animation: draw-line 900ms cubic-bezier(.3, .7, .2, 1) calc(250ms + var(--k, 0) * 110ms) both;
+}
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ticks li:hover > .ico { transform: scale(1.08) rotate(-4deg); }
+.card:hover .card-i { transform: scale(1.06) rotate(-3deg); }
+.card-i { transition: transform var(--duration-normal) cubic-bezier(.3, 1.5, .5, 1); }
+[data-copy-done]:not([hidden]) .ico > * { stroke-dasharray: 1; animation: draw-check 420ms cubic-bezier(.3, .7, .2, 1) both; }
+@keyframes draw-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.btn[data-icon="download"]:hover .ico { animation: nudge-down 700ms ease-in-out; }
+@keyframes nudge-down { 0%, 100% { transform: none; } 40% { transform: translateY(3px); } 70% { transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal .ico > *, .js .reveal .card-i > * { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+  .ticks li:hover > .ico, .card:hover .card-i { transform: none; }
+  .btn[data-icon="download"]:hover .ico, [data-copy-done]:not([hidden]) .ico > * { animation: none; }
 }
