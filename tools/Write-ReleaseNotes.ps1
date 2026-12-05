@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
     Writes a release's notes from the commits since the previous version tag: new features,
-    fixes and speed-ups, in Markdown for GitHub and plain text for the Store.
+    fixes and speed-ups, in Markdown for the app and GitHub (with how to install) and plain
+    text for the Store.
 .PARAMETER Tag
     The release tag, such as v1.0.0.
 #>
@@ -33,12 +34,22 @@ foreach ($type in $sections.Keys) {
 }
 
 if ($markdown.Count -eq 0) { $markdown.Add("Maintenance release."); $plain.Add("Maintenance release.") }
-$markdown.Add("Download the zip for your PC (x64, or arm64 for Windows on Arm), unzip it and run ``Hakari.exe``. To update, quit Hakari from the tray and replace the folder; settings stay.")
+# The page on GitHub also says how to get it; the in-app "what's new" keeps to the changes.
+$install = @(
+    "## Install",
+    "",
+    "- **Microsoft Store**: [Hakari - Usage Meter](https://apps.microsoft.com/detail/9NFVF39T2447), updates by itself",
+    "- **winget**: ``winget install PHUICMT.Hakari``, then ``winget upgrade PHUICMT.Hakari``",
+    "- **Zip**: the file below for your PC (x64, or arm64 for Windows on Arm). Unzip it and run ``Hakari.exe``; Hakari offers each newer version itself.",
+    "",
+    "winget and the Store can take a day or two to get a new version after it is out here."
+)
 
 # The Store shows plain text and allows 1500 characters.
 $storeText = ($plain -join "`n")
 if ($storeText.Length -gt 1500) { $storeText = $storeText.Substring(0, 1497) + "..." }
 
 Set-Content (Join-Path $root "$Output/release.md") ($markdown -join "`n") -Encoding utf8
+Set-Content (Join-Path $root "$Output/github.md") ((@($markdown) + @($install)) -join "`n") -Encoding utf8
 Set-Content (Join-Path $root "$Output/store.txt") $storeText -Encoding utf8
 Write-Output "Notes for $Tag from $range"

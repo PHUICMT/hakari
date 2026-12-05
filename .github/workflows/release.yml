@@ -55,6 +55,7 @@ jobs:
             New-Item -ItemType Directory -Force artifacts/notes | Out-Null
             "Test build." | Set-Content artifacts/notes/release.md
             "Test build." | Set-Content artifacts/notes/store.txt
+            "Test build." | Set-Content artifacts/notes/github.md
           }
 
       - name: Zips
@@ -91,7 +92,7 @@ jobs:
       - uses: softprops/action-gh-release@v3
         with:
           name: Hakari ${{ needs.build.outputs.version }}
-          body_path: notes/release.md
+          body_path: notes/github.md
           files: |
             release/*.zip
             release/*.zip.sha256
