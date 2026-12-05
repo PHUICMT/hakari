@@ -15,33 +15,39 @@
     return nodes
   }
 
+  // Every animation holds its last frame until the toggle is settled, then all are dropped
+  // together, so no frame shows the full height or the content again before it closes.
+  function settle(details) {
+    (details._motions || []).forEach(function (motion) { motion.cancel() })
+    details._motions = null
+    details.style.overflow = ''
+  }
+
   function animate(details, opening) {
     var summary = details.querySelector('summary')
-    if (details._motion) details._motion.cancel()
     var from = details.offsetHeight
+    settle(details)
     if (opening) details.open = true
     var to = opening ? details.scrollHeight : summary.offsetHeight
     details.style.overflow = 'hidden'
-    var motion = details.animate(
-      [{ height: from + 'px' }, { height: to + 'px' }],
-      { duration: opening ? OPEN_MS : CLOSE_MS, easing: opening ? EASE_OUT : EASE_IN })
-    details._motion = motion
+    var timing = { duration: opening ? OPEN_MS : CLOSE_MS, easing: opening ? EASE_OUT : EASE_IN, fill: 'forwards' }
+    var height = details.animate([{ height: from + 'px' }, { height: to + 'px' }], timing)
+    var motions = [height]
     contentOf(details).forEach(function (node) {
-      node.animate(
+      motions.push(node.animate(
         opening
           ? [{ opacity: 0, transform: 'translateY(-6px) scale(.985)' }, { opacity: 1, transform: 'none' }]
           : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-4px)' }],
-        { duration: opening ? OPEN_MS : CLOSE_MS * .8, easing: opening ? EASE_OUT : EASE_IN, fill: 'both' })
-        .onfinish = function (event) { event.target.cancel() }
+        timing))
     })
-    motion.onfinish = function () {
-      details._motion = null
-      details.style.overflow = ''
+    details._motions = motions
+    details.classList.toggle('is-closing', !opening)
+    height.onfinish = function () {
+      if (details._motions !== motions) return
       if (!opening) details.open = false
       details.classList.remove('is-closing')
+      settle(details)
     }
-    motion.oncancel = function () { details.style.overflow = '' }
-    details.classList.toggle('is-closing', !opening)
   }
 
   // Start loading a lazy picture as soon as the pointer or focus reaches its summary.
