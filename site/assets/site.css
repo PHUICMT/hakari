@@ -760,3 +760,34 @@ code { font-family: var(--font-mono); font-size: .9em; }
   .ticks li:hover > .ico, .card:hover .card-i { transform: none; }
   .btn[data-icon="download"]:hover .ico, [data-copy-done]:not([hidden]) .ico > * { animation: none; }
 }
+
+/* Scrollbar: a slim pill on the page colour that lights up with the accent when used. */
+html { scrollbar-gutter: stable; }
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: var(--ground); }
+::-webkit-scrollbar-thumb {
+  border: 4px solid transparent; border-radius: 999px; background-clip: padding-box;
+  background-color: color-mix(in srgb, var(--ink-faint) 45%, transparent);
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 3px;
+  background-image: linear-gradient(180deg, var(--accent), var(--accent-strong));
+}
+::-webkit-scrollbar-thumb:active { border-width: 3px; background-image: linear-gradient(180deg, var(--accent-strong), var(--accent)); }
+::-webkit-scrollbar-corner { background: var(--ground); }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-faint) 55%, transparent) var(--ground); }
+}
+
+/* Reading progress: a thin accent line under the header that fills as the page scrolls. */
+.scroll-progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #c79bf2));
+  transform-origin: left; transform: scaleX(var(--scroll, 0));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: scroll-fill linear both; animation-timeline: scroll(root block); }
+  @keyframes scroll-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}

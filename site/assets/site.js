@@ -26,6 +26,23 @@
 
   function lang() { return document.documentElement.getAttribute('data-lang') === 'th' ? 'th' : 'en' }
 
+  /* Reading progress for browsers without scroll-driven animations. */
+  if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))) {
+    var progress = document.querySelector('.scroll-progress')
+    var pending = false
+    var update = function () {
+      pending = false
+      var room = document.documentElement.scrollHeight - window.innerHeight
+      progress.style.setProperty('--scroll', room > 0 ? String(window.scrollY / room) : '0')
+    }
+    if (progress) {
+      window.addEventListener('scroll', function () {
+        if (!pending) { pending = true; requestAnimationFrame(update) }
+      }, { passive: true })
+      update()
+    }
+  }
+
   /* Scroll reveal: siblings come in one after another. */
   function setUpReveals() {
     var items = document.querySelectorAll('.reveal')
