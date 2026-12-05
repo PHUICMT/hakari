@@ -241,55 +241,70 @@
     replay.addEventListener('click', start)
   }
 
-  /* 5. Alert sounds: a picture of each melody, played on click. */
+  /* 5. Alert sounds: each melody's loudness drawn as bars, lit while it plays. */
   function setUpSounds() {
     var grid = document.querySelector('[data-sounds]')
     var sounds = window.HakariSounds
     if (!grid || !sounds) return
     var volumeInput = document.querySelector('[data-volume]')
     var volumeOut = document.querySelector('[data-volume-out]')
-    var svgNs = 'http://www.w3.org/2000/svg'
-    var WIDTH = 120
-    var HEIGHT = 28
-    var lowPitch = Math.log2(150)
-    var highPitch = Math.log2(2300)
+    var BARS = 36
+    var TAIL_SECONDS = 0.35
 
-    function pitchY(frequency) {
-      var share = (Math.log2(frequency) - lowPitch) / (highPitch - lowPitch)
-      return HEIGHT - 4 - share * (HEIGHT - 8)
+    // How loud the melody is over time: each note starts at full strength and fades.
+    function envelope(melody) {
+      var total = 0
+      melody.forEach(function (n) { total = Math.max(total, n.start + n.length) })
+      total += TAIL_SECONDS
+      var levels = []
+      for (var i = 0; i < BARS; i++) {
+        var time = (i + .5) / BARS * total
+        var level = 0
+        melody.forEach(function (n) {
+          if (time < n.start) return
+          var fade = n.length * (n.timbre === 'bell' ? .7 : .45)
+          level += Math.exp(-(time - n.start) / fade)
+        })
+        levels.push(level)
+      }
+      var loudest = Math.max.apply(null, levels) || 1
+      return levels.map(function (level) { return .12 + .88 * Math.min(1, level / loudest) })
+    }
+
+    function barsFor(levels, className) {
+      var row = document.createElement('span')
+      row.className = 's-bars ' + className
+      levels.forEach(function (level, index) {
+        var bar = document.createElement('i')
+        bar.style.setProperty('--h', level.toFixed(3))
+        bar.style.setProperty('--i', String(index))
+        row.appendChild(bar)
+      })
+      return row
     }
 
     grid.querySelectorAll('[data-sound]').forEach(function (button) {
       var name = button.getAttribute('data-sound')
-      var melody = sounds.melodies[name]
-      var total = 0
-      melody.forEach(function (n) { total = Math.max(total, n.start + n.length) })
-      var svg = document.createElementNS(svgNs, 'svg')
-      svg.setAttribute('viewBox', '0 0 ' + WIDTH + ' ' + HEIGHT)
-      svg.setAttribute('preserveAspectRatio', 'xMinYMid meet')
-      melody.forEach(function (n) {
-        var x = 5 + n.start / total * (WIDTH - 10)
-        var x2 = 5 + (n.start + n.length * 0.7) / total * (WIDTH - 10)
-        var tail = document.createElementNS(svgNs, 'line')
-        tail.setAttribute('class', 'tail')
-        tail.setAttribute('x1', x)
-        tail.setAttribute('y1', pitchY(n.frequency))
-        tail.setAttribute('x2', x2)
-        tail.setAttribute('y2', pitchY(n.endFrequency == null ? n.frequency : n.endFrequency))
-        svg.appendChild(tail)
-        var dot = document.createElementNS(svgNs, 'circle')
-        dot.setAttribute('class', 'n')
-        dot.setAttribute('cx', x)
-        dot.setAttribute('cy', pitchY(n.frequency))
-        dot.setAttribute('r', n.timbre === 'bell' ? 3.6 : 3)
-        dot.style.setProperty('--d', Math.round(n.start * 1000) + 'ms')
-        svg.appendChild(dot)
-      })
-      button.querySelector('.s-notes').appendChild(svg)
-      var line = document.createElement('span')
-      line.className = 'play-line'
-      button.appendChild(line)
+      var levels = envelope(sounds.melodies[name])
+      var wave = button.querySelector('.s-notes')
+      wave.className = 's-wave'
+      wave.appendChild(barsFor(levels, 's-base'))
+      var lit = barsFor(levels, 's-lit')
+      wave.appendChild(lit)
+      var icon = document.createElement('span')
+      icon.className = 's-play'
+      icon.setAttribute('aria-hidden', 'true')
+      icon.innerHTML = '<svg viewBox="0 0 16 16"><path class="tri" d="M5.5 3.8v8.4L12.3 8z"/>'
+        + '<g class="eq"><rect x="3" y="5" width="2" height="6" rx="1"/>'
+        + '<rect x="7" y="3" width="2" height="10" rx="1"/>'
+        + '<rect x="11" y="6" width="2" height="4" rx="1"/></g></svg>'
+      button.insertBefore(icon, button.firstChild)
+      var label = document.createElement('span')
+      label.className = 's-name'
+      button.querySelectorAll('b, small').forEach(function (node) { label.appendChild(node) })
+      button.insertBefore(label, wave)
       var endTimer = null
+      var sweep = null
 
       button.addEventListener('click', function () {
         var seconds = sounds.play(name, Number(volumeInput.value))
@@ -297,14 +312,16 @@
         button.classList.remove('is-playing')
         void button.offsetWidth
         button.classList.add('is-playing')
-        if (line.animate) {
+        if (sweep) sweep.cancel()
+        if (lit.animate) {
           var frames = reduced()
-            ? [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 0 }]
-            : [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }]
-          line.animate(frames, { duration: seconds * 1000, easing: 'linear' })
+            ? [{ clipPath: 'inset(0 0 0 0)', opacity: 1 }, { clipPath: 'inset(0 0 0 0)', opacity: 0 }]
+            : [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }]
+          sweep = lit.animate(frames, { duration: (seconds + TAIL_SECONDS) * 1000, easing: 'linear' })
         }
         clearTimeout(endTimer)
-        endTimer = setTimeout(function () { button.classList.remove('is-playing') }, seconds * 1000)
+        endTimer = setTimeout(function () { button.classList.remove('is-playing') },
+          (seconds + TAIL_SECONDS) * 1000)
       })
     })
 
