@@ -83,6 +83,7 @@ public static class WidgetComposer
             WidgetItem.MostPressingLimit =>
                 LimitLine(first, LimitPriority.MostPressing, labelled, facts, now, rules),
             WidgetItem.SessionAndWeeklyLimits => BothLimits(first, labelled, facts, now, rules),
+            WidgetItem.ExtraUsage => ExtraUsageSlot.Line(labelled, facts, rules),
             WidgetItem.SecondAccount => facts.Accounts.Count >= TwoAccounts
                 ? LimitLine(
                     facts.Accounts[1], LimitPriority.MostPressing, true, facts, now, rules)

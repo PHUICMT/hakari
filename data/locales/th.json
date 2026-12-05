@@ -17,6 +17,8 @@
   "widget.repliesToday": "{0} คำตอบวันนี้",
   "widget.noLimits": "ยังไม่มีข้อมูล limit",
   "widget.noSecondAccount": "ไม่มีบัญชีที่สอง",
+  "widget.noExtraUsage": "ไม่ได้เปิดใช้เพิ่ม",
+  "widget.extraUsage": "ใช้เพิ่ม {0}",
   "widget.labelled": "{0} · {1}",
   "widget.label.today": "วันนี้",
   "widget.label.month": "เดือนนี้",
@@ -24,6 +26,7 @@
   "widget.label.tokensToday": "Token",
   "widget.label.tokensMonth": "Token · เดือน",
   "widget.label.replies": "คำตอบ",
+  "widget.label.extraUsage": "ใช้เพิ่ม",
 
   "limit.short.session": "5ชม.",
   "limit.short.weekly": "สัปดาห์",
@@ -348,6 +351,7 @@
   "settings.item.pressing": "Limit ที่ใกล้เต็มสุด",
   "settings.item.both": "Limit 5 ชม. และรายสัปดาห์",
   "settings.item.secondAccount": "บัญชีที่สอง",
+  "settings.item.extraUsage": "ใช้เพิ่ม (extra usage)",
   "settings.item.nothing": "ไม่แสดง",
 
   "settings.sources": "แหล่งข้อมูล",

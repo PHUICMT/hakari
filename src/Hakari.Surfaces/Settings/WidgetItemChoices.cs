@@ -20,6 +20,7 @@ internal static class WidgetItemChoices
         (WidgetItem.SessionAndWeeklyLimits, "settings.item.both"),
         (WidgetItem.MostPressingLimit, "settings.item.pressing"),
         (WidgetItem.SecondAccount, "settings.item.secondAccount"),
+        (WidgetItem.ExtraUsage, "settings.item.extraUsage"),
         (WidgetItem.Nothing, "settings.item.nothing"),
     ];
 
@@ -31,7 +32,8 @@ internal static class WidgetItemChoices
     public static bool IsLimit(WidgetItem item) => item is WidgetItem.SessionLimit
         or WidgetItem.WeeklyLimit
         or WidgetItem.MostPressingLimit
-        or WidgetItem.SessionAndWeeklyLimits;
+        or WidgetItem.SessionAndWeeklyLimits
+        or WidgetItem.ExtraUsage;
 
     public static bool IsSpending(WidgetItem item) => item is WidgetItem.CostToday
         or WidgetItem.CostThisMonth

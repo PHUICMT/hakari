@@ -171,6 +171,11 @@ internal static class SlotComposer
         DateTimeOffset now,
         ToneRules rules)
     {
+        if (item == WidgetItem.ExtraUsage)
+        {
+            return ExtraUsageSlot.Ring(facts, rules);
+        }
+
         var source = item switch
         {
             WidgetItem.SessionLimit => WidgetRingSource.Session,

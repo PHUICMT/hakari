@@ -38,6 +38,7 @@ public static class SlotCells
             WidgetItem.MostPressingLimit =>
                 Limit(account, LimitPriority.MostPressing, facts, now, rules),
             WidgetItem.SessionAndWeeklyLimits => BothLimits(account, facts, now, rules),
+            WidgetItem.ExtraUsage => ExtraUsageSlot.Cell(facts, rules),
             WidgetItem.SecondAccount => facts.Accounts.Count > 1
                 ? Limit(facts.Accounts[1], LimitPriority.MostPressing, facts, now, rules, true)
                 : new SlotCell(Dash, Texts.Get("widget.noSecondAccount"), LineTone.Muted),

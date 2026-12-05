@@ -630,7 +630,7 @@ internal static class FlyoutDataLoader
     /// <summary>Paid credits that cover the account past its limits, when it has a cap.</summary>
     private static IEnumerable<LimitRow> ExtraUsageRows(ExtraUsage? extra)
     {
-        if (extra is not { IsEnabled: true, MonthlyLimit: > 0 })
+        if (extra is not { HasMonthlyLimit: true })
         {
             yield break;
         }
@@ -638,8 +638,7 @@ internal static class FlyoutDataLoader
         var fraction = Math.Clamp(extra.Utilization, 0, 1);
         yield return new LimitRow(
             Name: Texts.Get("flyout.extraUsage"),
-            Value: $"{MoneyText.Format(extra.Used, extra.Currency)} / "
-                + MoneyText.Format(extra.MonthlyLimit, extra.Currency),
+            Value: ExtraUsageText.Full(extra),
             ResetText: Texts.Get("flyout.extraUsage.note"),
             Fraction: fraction,
             Tone: fraction >= ExtraUsageWarnAt ? Tone.Warning : Tone.Normal);

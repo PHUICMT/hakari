@@ -20,5 +20,8 @@ public enum WidgetItem
 
     /// <summary>The most pressing limit of the second signed-in account.</summary>
     SecondAccount,
+
+    /// <summary>Paid credits used against the monthly cap, for accounts that have them.</summary>
+    ExtraUsage,
     Nothing,
 }

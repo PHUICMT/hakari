@@ -17,6 +17,8 @@
   "widget.repliesToday": "{0} replies today",
   "widget.noLimits": "No limits yet",
   "widget.noSecondAccount": "No second account",
+  "widget.noExtraUsage": "No extra usage",
+  "widget.extraUsage": "Extra {0}",
   "widget.labelled": "{0} · {1}",
   "widget.label.today": "Today",
   "widget.label.month": "Month",
@@ -24,6 +26,7 @@
   "widget.label.tokensToday": "Tokens",
   "widget.label.tokensMonth": "Tokens · month",
   "widget.label.replies": "Replies",
+  "widget.label.extraUsage": "Extra",
 
   "limit.short.session": "5h",
   "limit.short.weekly": "Week",
@@ -348,6 +351,7 @@
   "settings.item.pressing": "Most pressing limit",
   "settings.item.both": "5-hour and weekly limits",
   "settings.item.secondAccount": "Second account",
+  "settings.item.extraUsage": "Extra usage (paid credits past the plan)",
   "settings.item.nothing": "Nothing",
 
   "settings.sources": "Sources",
