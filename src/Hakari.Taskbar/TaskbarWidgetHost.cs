@@ -240,9 +240,10 @@ public sealed class TaskbarWidgetHost : IDisposable
         {
             var taskbarHandle = target.Resolve();
             var exists = widgets.Any(widget => widget.Target == target);
-            if (taskbarHandle != IntPtr.Zero && !exists)
+            if (taskbarHandle != IntPtr.Zero
+                && !exists
+                && TryCreateWidget(target, taskbarHandle) is { } widget)
             {
-                var widget = CreateWidget(target, taskbarHandle);
                 widgets.Add(widget);
                 states[widget] = new WidgetState(content);
             }
@@ -273,9 +274,14 @@ public sealed class TaskbarWidgetHost : IDisposable
         }
     }
 
-    private WidgetWindow CreateWidget(TaskbarTarget target, IntPtr taskbarHandle)
+    private WidgetWindow? TryCreateWidget(TaskbarTarget target, IntPtr taskbarHandle)
     {
-        var widget = WidgetWindow.Create(target, taskbarHandle, options.Mode);
+        var widget = WidgetWindow.TryCreate(target, taskbarHandle, options.Mode);
+        if (widget is null)
+        {
+            return null;
+        }
+
         widget.Clicked += (_, _) => RaiseClicked(widget);
         widget.RightClicked += (_, _) => Raise(RightClicked, widget);
         widget.Scrolled += (_, delta) => AddWheel(delta);

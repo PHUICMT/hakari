@@ -60,6 +60,9 @@ internal static class User32
     [DllImport(Library, SetLastError = true)]
     public static extern IntPtr SetParent(IntPtr child, IntPtr newParent);
 
+    [DllImport(Library)]
+    public static extern IntPtr GetAncestor(IntPtr windowHandle, uint relationship);
+
     [DllImport(Library, EntryPoint = "SetWindowLongPtrW", SetLastError = true)]
     public static extern IntPtr SetWindowLongPointer(IntPtr windowHandle, int index, IntPtr value);
 

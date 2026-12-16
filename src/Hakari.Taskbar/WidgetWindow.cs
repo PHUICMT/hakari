@@ -53,11 +53,21 @@ internal sealed class WidgetWindow : IDisposable
     /// <summary>Zero until the first render, so a new widget always gets drawn.</summary>
     public uint RenderedDpi { get; private set; }
 
-    /// <summary>A child window dies with Explorer; the host then creates a new one.</summary>
+    /// <summary>
+    /// A child window dies with Explorer, and one that is no longer inside its taskbar would
+    /// float on the desktop; the host then creates a new one.
+    /// </summary>
     public bool IsAlive => User32.IsWindow(Handle)
-        && (mode != AttachMode.ChildOfTaskbar || User32.IsWindow(ParentHandle));
+        && (mode != AttachMode.ChildOfTaskbar || IsInside(Handle, ParentHandle));
 
-    public static WidgetWindow Create(TaskbarTarget target, IntPtr taskbarHandle, AttachMode mode)
+    /// <summary>
+    /// Null when the taskbar did not take the widget, as happens while Explorer is still
+    /// starting after sign-in. The host asks again on its next tick.
+    /// </summary>
+    public static WidgetWindow? TryCreate(
+        TaskbarTarget target,
+        IntPtr taskbarHandle,
+        AttachMode mode)
     {
         WindowClassRegistry.Register(ClassName, RouteMessage);
         var handle = User32.CreateWindowEx(
@@ -79,6 +89,11 @@ internal sealed class WidgetWindow : IDisposable
             var childStyle = WindowStyles.Child | WindowStyles.ClipSiblings;
             User32.SetWindowLongPointer(handle, WindowLongIndex.Style, new IntPtr(childStyle));
             User32.SetParent(handle, taskbarHandle);
+            if (!IsInside(handle, taskbarHandle))
+            {
+                User32.DestroyWindow(handle);
+                return null;
+            }
         }
 
         var window = new WidgetWindow(target, handle, taskbarHandle, mode);
@@ -134,6 +149,10 @@ internal sealed class WidgetWindow : IDisposable
         var order = IsAboveSiblings() ? "on top" : "covered";
         return $"{visibility}, {order}, x {bounds.Left}..{bounds.Right}, y {bounds.Top}";
     }
+
+    private static bool IsInside(IntPtr handle, IntPtr taskbarHandle) =>
+        User32.IsWindow(taskbarHandle)
+        && User32.GetAncestor(handle, WindowAncestors.Parent) == taskbarHandle;
 
     private bool IsAboveSiblings() =>
         User32.GetWindow(Handle, WindowRelationships.PreviousSibling) == IntPtr.Zero;
