@@ -520,7 +520,7 @@ internal static class FlyoutDataLoader
             Facts: facts,
             Summary: pressing is null
                 ? string.Empty
-                : LimitText.Compact(pressing, null, now, Percent(pressing, percentOf, settings)),
+                : LimitText.Compact(pressing, now, Percent(pressing, percentOf, settings)),
             SummaryTone: pressing is null
                 ? Tone.Normal
                 : ToneOf(pressing, entry.Snapshot.Freshness),

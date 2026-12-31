@@ -34,7 +34,6 @@
   "limit.long.weekly": "รายสัปดาห์",
   "limit.long.scoped": "รายสัปดาห์ · {0}",
   "limit.full": "{0} เต็ม",
-  "limit.fullAt": "เต็ม ~{0}",
 
   "reset.now": "ตอนนี้",
   "reset.in": "อีก {0} ชม. {1} นาที · {2}",

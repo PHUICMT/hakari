@@ -148,9 +148,8 @@ public static class WidgetComposer
         var label = labelled
             ? $"{AccountLabels.Short(account.Account, nickname)} "
             : string.Empty;
-        var fullAt = facts.FullAt?.Invoke(account.AccountId, limit, now);
         var percent = facts.FormatPercent(account.PercentOf(limit));
-        var text = $"{prefix}{label}{LimitText.Compact(limit, fullAt, now, percent)}";
+        var text = $"{prefix}{label}{LimitText.Compact(limit, now, percent)}";
         return new ComposedLine(
             text,
             rules.Of(account.PercentOf(limit), snapshot.Freshness));

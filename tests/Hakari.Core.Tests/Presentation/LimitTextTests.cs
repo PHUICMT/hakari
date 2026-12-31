@@ -11,25 +11,21 @@ public sealed class LimitTextTests
     [Fact]
     public void Counts_down_to_the_reset_once_full()
     {
-        var text = LimitText.Compact(Session(100), fullAt: null, Now);
+        var text = LimitText.Compact(Session(100), Now);
 
         Assert.Equal("5h full · ↺ 1:42", text);
     }
 
     [Fact]
-    public void Shows_when_the_pace_fills_the_limit()
+    public void Keeps_the_reset_even_when_the_pace_fills_it_first()
     {
-        var fullAt = new DateTimeOffset(2026, 10, 5, 12, 40, 0, TimeSpan.Zero);
-
-        var text = LimitText.Compact(Session(82), fullAt, Now);
-
-        Assert.Equal($"5h 82% · full ~{fullAt.ToLocalTime():HH:mm}", text);
+        Assert.Equal("5h 82% · ↺ 1:42", LimitText.Compact(Session(82), Now));
     }
 
     [Fact]
     public void Shows_percent_and_reset_otherwise()
     {
-        Assert.Equal("5h 67% · ↺ 1:42", LimitText.Compact(Session(67), null, Now));
+        Assert.Equal("5h 67% · ↺ 1:42", LimitText.Compact(Session(67), Now));
     }
 
     [Theory]

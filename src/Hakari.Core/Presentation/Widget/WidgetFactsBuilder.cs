@@ -17,7 +17,6 @@ public static class WidgetFactsBuilder
         bool withAccountUsage,
         IReadOnlyDictionary<string, string> nicknames,
         DateTimeOffset now,
-        Func<string, UsageLimit, DateTimeOffset, DateTimeOffset?>? fullAt = null,
         int percentDecimals = 0,
         bool withHourlySpend = false,
         WidgetExtraRequest? extras = null)
@@ -36,7 +35,6 @@ public static class WidgetFactsBuilder
             CostLastHour: total.LastHour,
             Currency: query.Currency,
             Accounts: shown,
-            FullAt: fullAt,
             Nicknames: nicknames,
             TokensToday: total.TokensToday,
             TokensThisMonth: total.TokensThisMonth,

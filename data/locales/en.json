@@ -34,7 +34,6 @@
   "limit.long.weekly": "Weekly",
   "limit.long.scoped": "Weekly · {0}",
   "limit.full": "{0} full",
-  "limit.fullAt": "full ~{0}",
 
   "reset.now": "now",
   "reset.in": "in {0} h {1} min · {2}",

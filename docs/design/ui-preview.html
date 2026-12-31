@@ -1787,7 +1787,7 @@ td .model { font-family: var(--font-mono); font-size: 12px; }
               <tr><td>Tokens</td><td>Compact on small surfaces (k, M, B with one decimal), full with separators in tables.</td><td>3.1B</td><td>3,104,552,018</td></tr>
               <tr><td>Percent</td><td>Percent detail setting: whole, one or two decimals (default one). The server reports whole percent; decimals are estimated from what the account spent since the last reading and never pass the next whole percent. Never more than 100%.</td><td>93% · 93.4% · 93.41%</td><td>93.4% of weekly limit</td></tr>
               <tr><td>Reset time</td><td>Countdown under 24 h (h:mm), weekday + time beyond.</td><td>↺ 1:48 · ↺ Wed 16:59</td><td>Resets in 1 h 48 min · 14:30</td></tr>
-              <tr><td>Forecast</td><td>When the recent pace fills a limit before it resets, the reset is replaced by the time it fills.</td><td>5h 82.3% · full ~18:40</td><td>≈ full at 18:40, before the 19:47 reset</td></tr>
+              <tr><td>Forecast</td><td>When the recent pace fills a limit before it resets, the taskbar keeps the reset and turns to the warn tone; the time it fills is in the tooltip and flyout.</td><td>5h 82.3% · ↺ 1:12</td><td>≈ full at 18:40, before the 19:47 reset</td></tr>
               <tr><td>Full</td><td>A used-up limit says "full" (never 100%) in the critical tone, with its reset. Its ring becomes a stop disc.</td><td>Week full · ↺ Wed 16:59</td><td>Weekly limit full · resets Wed 16:59</td></tr>
               <tr><td>Rate</td><td>Per hour for money, per minute for tokens.</td><td>$18.6/h</td><td>$18.60 per hour · 412k tokens/min</td></tr>
               <tr><td>Last known / estimate</td><td>Prefix "≈ " when a value is the last one read (the latest check failed) or estimated from logs rather than read from the account.</td><td>≈ 5h 67.4% · ↺ 1:48</td><td>≈ 67% (last known, 6 min ago)</td></tr>
@@ -1815,7 +1815,6 @@ td .model { font-family: var(--font-mono); font-size: 12px; }
             <tbody>
               <tr><td><code>widget.costToday</code></td><td>{amount} today</td><td class="lang-th">{amount} วันนี้</td></tr>
               <tr><td><code>widget.weekFull</code></td><td>Week full</td><td class="lang-th">สัปดาห์ เต็ม</td></tr>
-              <tr><td><code>widget.fullAt</code></td><td>full ~{time}</td><td class="lang-th">เต็ม ~{time}</td></tr>
               <tr><td><code>day.wed</code></td><td>Wed</td><td class="lang-th">พ.</td></tr>
             </tbody>
           </table>
@@ -3148,8 +3147,8 @@ td .model { font-family: var(--font-mono); font-size: 12px; }
     },
     {
       name: "Critical · 95%+",
-      description: "Red tone; the reset is replaced by when it fills. The ring swells once as it turns critical.",
-      render: function () { return ring22(97, "tone-critical") + lines("$181.02 today", "5h 97.1% · full ~13:48", { bottomTone: "tone-critical" }); }
+      description: "Red tone, still counting down to the reset. The ring swells once as it turns critical.",
+      render: function () { return ring22(97, "tone-critical") + lines("$181.02 today", "5h 97.1% · ↺ 0:22", { bottomTone: "tone-critical" }); }
     },
     {
       name: "Limit reached",
@@ -3214,8 +3213,8 @@ td .model { font-family: var(--font-mono); font-size: 12px; }
     },
     {
       name: "Forecast",
-      description: "The recent pace fills it before it resets.",
-      render: function () { return ring22(82, "tone-warn") + lines("$168.40 today", "5h 82.3% · full ~18:40", { bottomTone: "tone-warn" }); }
+      description: "The recent pace fills it before it resets: warn tone, reset still shown.",
+      render: function () { return ring22(82, "tone-warn") + lines("$168.40 today", "5h 82.3% · ↺ 1:12", { bottomTone: "tone-warn" }); }
     },
     {
       name: "Full",
@@ -3943,8 +3942,8 @@ td .model { font-family: var(--font-mono); font-size: 12px; }
     { percent: 62.4, cost: 142.18, tone: "tone-normal", detail: "5h 62.4% · ↺ 1:48" },
     { percent: 62.9, cost: 142.95, tone: "tone-normal", detail: "5h 62.9% · ↺ 1:47" },
     { percent: 71.2, cost: 151.02, tone: "tone-normal", detail: "5h 71.2% · ↺ 1:41" },
-    { percent: 84.6, cost: 163.47, tone: "tone-warn", detail: "5h 84.6% · full ~14:58" },
-    { percent: 91.3, cost: 172.90, tone: "tone-warn", detail: "5h 91.3% · full ~14:20" },
+    { percent: 84.6, cost: 163.47, tone: "tone-warn", detail: "5h 84.6% · ↺ 1:33" },
+    { percent: 91.3, cost: 172.90, tone: "tone-warn", detail: "5h 91.3% · ↺ 1:24" },
     { percent: 100, cost: 181.02, tone: "tone-critical", detail: "5h full · ↺ 1:15" }
   ];
   var liveIndex = 0;

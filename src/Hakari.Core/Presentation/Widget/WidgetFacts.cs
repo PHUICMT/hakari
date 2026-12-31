@@ -4,7 +4,6 @@ namespace Hakari.Core.Presentation.Widget;
 
 /// <summary>Everything the widget can show, gathered once per update.</summary>
 /// <param name="Accounts">Accounts with known limits, in the order they are shown.</param>
-/// <param name="FullAt">When a limit fills at the recent pace; null when unknown.</param>
 /// <param name="Nicknames">Names the user gave accounts, keyed by account id.</param>
 /// <param name="TokensToday">Every token today: input, output and cache.</param>
 /// <param name="HourlySpend">Spending in each of the last 12 hours, oldest first, or null.</param>
@@ -15,7 +14,6 @@ public sealed record WidgetFacts(
     decimal CostLastHour,
     string Currency,
     IReadOnlyList<WidgetAccount> Accounts,
-    Func<string, UsageLimit, DateTimeOffset, DateTimeOffset?>? FullAt = null,
     IReadOnlyDictionary<string, string>? Nicknames = null,
     long TokensToday = 0,
     long TokensThisMonth = 0,

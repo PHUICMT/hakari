@@ -81,7 +81,6 @@ internal static class WidgetText
             withAccountUsage: presentation.AccountsMode != MultiAccountMode.Together,
             presentation.AccountNicknames,
             now,
-            limits.FullAt,
             presentation.PercentDecimals,
             withHourlySpend: UsesSparkline(presentation.Widget),
             extras: ExtrasFor(presentation, fromDollars ?? (dollars => dollars)));
