@@ -41,10 +41,10 @@ $install = @(
     "## Install",
     "",
     "- **Microsoft Store**: [Hakari - Usage Meter](https://apps.microsoft.com/detail/9NFVF39T2447), updates by itself",
-    "- **winget**: ``winget install PHUICMT.Hakari``, then ``winget upgrade PHUICMT.Hakari``",
+    "- **winget**: ``winget install 9NFVF39T2447``, the Store version, which updates by itself",
     "- **Zip**: the file below for your PC (x64, or arm64 for Windows on Arm). Unzip it and run ``Hakari.exe``; Hakari offers each newer version itself.",
     "",
-    "winget and the Store can take a day or two to get a new version after it is out here."
+    "The Store can take a day or two to get a new version after it is out here."
 )
 
 # The Store shows plain text and allows 1500 characters.

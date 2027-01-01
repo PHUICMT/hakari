@@ -33,7 +33,7 @@ Windows 10 (2004) or later, x64 or Arm64. Hakari is free everywhere; pick one:
 | Where | How | Updates |
 |---|---|---|
 | **Microsoft Store** | [Hakari - Usage Meter](https://apps.microsoft.com/detail/9NFVF39T2447) | Automatic, through the Store |
-| **winget** | `winget install PHUICMT.Hakari` | `winget upgrade PHUICMT.Hakari` |
+| **winget** | `winget install 9NFVF39T2447` (the Store version, through winget's `msstore` source) | Automatic, through the Store |
 | **Zip** | [Releases](https://github.com/PHUICMT/hakari/releases): `Hakari-<version>-win-x64.zip`, or `win-arm64` for Windows on Arm | From 0.9.3, **Update now** in the flyout (or *Settings → About → Check for updates*) |
 
 **Zip:** unzip it where you keep apps, such as `%LOCALAPPDATA%\Programs\Hakari`, and run
@@ -47,7 +47,7 @@ On first run the meter appears on the taskbar next to the tray, and a short guid
 Left-click the meter for the flyout, right-click it for the dashboard, settings and more.
 
 **Uninstall:** Store or winget, uninstall as usual (*Settings → Apps*, or
-`winget uninstall PHUICMT.Hakari`). Zip: turn off *Start with Windows* in Settings, quit from
+`winget uninstall 9NFVF39T2447`). Zip: turn off *Start with Windows* in Settings, quit from
 the tray menu and delete the folder. Settings and the usage index live in
 `%LOCALAPPDATA%\Hakari`; delete that too to remove everything.
 
