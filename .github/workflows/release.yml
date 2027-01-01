@@ -113,7 +113,7 @@ jobs:
           Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
           ./wingetcreate.exe update PHUICMT.Hakari `
             --version $version `
-            --urls "$base/Hakari-$version-win-x64.zip" "$base/Hakari-$version-win-arm64.zip" `
+            --urls "$base/Hakari-$version-win-x64.zip" `
             --release-notes-url "https://github.com/PHUICMT/hakari/releases/tag/v$version" `
             --submit `
             --token $env:WINGET_TOKEN
